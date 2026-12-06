@@ -1,0 +1,2 @@
+record_id,gene,hgvs_c,hgvs_p,variant_type,factor_level_pct,severity,country,region,source,reference
+Ray2024-001,F8,c.6046C>T,p.Arg2016Trp,missense,0.8,severe,India,South Asia,Ray2024,DOI of the paper

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw downloads: too big or not ours to redistribute (share via the team Drive)
+data/raw/cdc/
+data/raw/eahad/
+data/raw/alphamissense/
+
+# Generated files: rebuild them with the scripts
+data/processed/*.csv
+results/*.csv
+results/*.png
+
+# Keep empty folders
+!**/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
