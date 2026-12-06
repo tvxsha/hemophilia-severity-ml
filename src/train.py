@@ -3,11 +3,13 @@
     python -m src.train --features data/processed/features_full_A.csv
     python -m src.train --features data/processed/features_basic_A.csv --missense-only
 
-Output: results/cv_<features file name>[_missense].csv
+Output: results/cv_<tag>.csv, plus confusion matrices and per-class recall
+(see src/reporting.py), where <tag> is the features file name [+ _missense].
 """
 import argparse
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import balanced_accuracy_score, f1_score
@@ -17,6 +19,7 @@ from sklearn.utils.class_weight import compute_sample_weight
 from src.config import RANDOM_STATE, RESULTS
 from src.data_io import load_features
 from src.models import NEEDS_SAMPLE_WEIGHT, get_models
+from src.reporting import save_class_reports
 
 
 def fit_model(name, model, X, y):
@@ -35,13 +38,18 @@ def main(features, missense_only, folds):
 
     cv = StratifiedGroupKFold(n_splits=folds, shuffle=True, random_state=RANDOM_STATE)
     rows = []
+    oof = {}  # out-of-fold predictions per model, for the confusion matrices
     for name, template in get_models().items():
+        true_all, pred_all = [], []
         for fold, (tr, te) in enumerate(cv.split(X, y, groups)):
             model = fit_model(name, clone(template), X.iloc[tr], y[tr])
             pred = model.predict(X.iloc[te])
             rows.append({"model": name, "fold": fold,
                          "macro_f1": f1_score(y[te], pred, average="macro"),
                          "balanced_acc": balanced_accuracy_score(y[te], pred)})
+            true_all.append(y[te])
+            pred_all.append(pred)
+        oof[name] = (np.concatenate(true_all), np.concatenate(pred_all))
         print(f"  done: {name}")
 
     res = pd.DataFrame(rows)
@@ -52,6 +60,8 @@ def main(features, missense_only, folds):
     tag = Path(features).stem + ("_missense" if missense_only else "")
     res.to_csv(RESULTS / f"cv_{tag}.csv", index=False)
     print(f"saved results/cv_{tag}.csv")
+
+    save_class_reports(oof, list(encoder.classes_), tag)
 
 
 if __name__ == "__main__":
