@@ -12,8 +12,31 @@ THREE_TO_ONE = {
     "Ter": "*",
 }
 
-# p.Arg2016Trp, p.(Arg2016Trp), p.Arg2116*, p.Arg2116Ter
-_P_SUB = re.compile(r"p\.\(?([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2}|\*)\)?$")
+# Papers spell a stop codon in several ways.
+_STOP_CODES = {"*", "X", "Ter", "ter", "TER", "stop", "Stop", "STOP"}
+_ONE_LETTER = set(THREE_TO_ONE.values()) - {"*"}
+
+# Accepts every notation the screened papers use:
+#   p.Arg2016Trp   p.(Arg2016Trp)   p.R2016W    (three-letter, bracketed, one-letter)
+#   p.Arg2116*     p.Arg2116Ter     p.R75*      (stop as * or Ter)
+#   p.Arg75stop    p.(Arg1985P)                 (word "stop", mixed codes)
+_P_SUB = re.compile(
+    r"p\.\(?"
+    r"([A-Z][a-z]{2}|[A-Z])"                                   # reference residue
+    r"(\d+)"                                                   # position
+    r"(\*|Ter|ter|TER|stop|Stop|STOP|X|[A-Z][a-z]{2}|[A-Z])"   # new residue
+    r"\)?$"
+)
+
+
+def _residue_to_one_letter(code, allow_stop):
+    """'Arg' and 'R' both give 'R'; stop spellings give '*' where allowed."""
+    if allow_stop and code in _STOP_CODES:
+        return "*"
+    if len(code) == 3:
+        aa = THREE_TO_ONE.get(code)
+        return None if aa == "*" and not allow_stop else aa
+    return code if code in _ONE_LETTER else None
 
 
 def parse_factor_level(value):
@@ -71,16 +94,23 @@ def normalise_severity(value):
 
 
 def parse_protein_change(hgvs_p):
-    """Return (ref_aa, position, alt_aa) in one-letter code, or (None, None, None)."""
+    """Return (ref_aa, position, alt_aa) in one-letter code, or (None, None, None).
+
+    Only single-residue substitutions are parsed. Frameshifts, in-frame
+    deletions and p.(?) correctly give (None, None, None) -- they are not
+    substitutions, so there is no single residue to report.
+    """
     if pd.isna(hgvs_p):
         return None, None, None
-    m = _P_SUB.search(str(hgvs_p).strip())
+    m = _P_SUB.search(str(hgvs_p).strip().replace(" ", ""))
     if not m:
         return None, None, None
     ref, pos, alt = m.groups()
-    alt = "*" if alt in ("*", "Ter") else THREE_TO_ONE.get(alt)
-    return THREE_TO_ONE.get(ref), int(pos), alt
-
+    ref = _residue_to_one_letter(ref, allow_stop=False)
+    alt = _residue_to_one_letter(alt, allow_stop=True)
+    if ref is None or alt is None:
+        return None, None, None
+    return ref, int(pos), alt
 
 def infer_variant_type(hgvs_c, hgvs_p):
     """Best-effort variant type from HGVS strings. Check odd cases by hand."""
@@ -89,6 +119,10 @@ def infer_variant_type(hgvs_c, hgvs_p):
 
     if "inv" in c:
         return "inversion"
+    # Whole-exon and whole-gene deletions are written with unknown breakpoints,
+    # e.g. c.418-?_864+?del (Bach 2025). Without this they look like small indels.
+    if "?" in c and "del" in c:
+        return "large_deletion"
     if "fs" in p:
         return "frameshift"
     ref, pos, alt = parse_protein_change(p)
