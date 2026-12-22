@@ -47,11 +47,11 @@ Later
 ## Tvisha · Repo, features and AlphaMissense
 
 Now
-- [ ] **TV-1** · Create repo, add collaborators, create team Drive folder · 2h
+- [x] **TV-1** · Create repo, add collaborators, create team Drive folder · 2h
 - [x] **TV-2** · Download AlphaMissense, run `extract_alphamissense` · `data/reference/alphamissense_f8_f9.csv` · 2h
 - [x] **TV-3** · Find 3+ non-European cohorts with per-patient tables · `docs/extraction_guide.md` (Extra cohorts table) · 4h
 - [x] **TV-4** · Extract one cohort from TV-3 · `data/raw/papers/<Author><Year>.csv` · 4h
-- [ ] **TV-5** · 30+ real variants as parser tests; fix the parser where they fail · `tests/test_parser_cases.py` (new), `src/utils.py` · 4h
+- [x] **TV-5** · 30+ real variants as parser tests; fix the parser where they fail · `tests/test_parser_cases.py` (new), `src/utils.py` · 4h
 - [x] **TV-6** · Confusion matrices and per-class recall · `src/reporting.py`, `src/train.py` · 2h
 - [ ] **TV-11** · Write a LightGBM wrapper `make_lightgbm()` with balanced class weights, with a test that is skipped if `lightgbm` is not installed · `src/lightgbm_model.py` (new), `tests/test_lightgbm.py` (new) · 3h
 - [ ] **TV-7** · Review PRs (ongoing) · 2h
