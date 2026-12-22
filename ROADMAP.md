@@ -28,6 +28,7 @@ Now
 
 Later
 - [ ] **NI-5** · Final runs on real Dataset A (basic vs full, all vs missense-only) → `results/summary_A.md` · *(needs TV-9)* · 4h
+- [ ] **NI-6** · Add TabPFN and LightGBM to `get_models()` and to `requirements.txt`; check both run on dummy data · `src/models.py`, `requirements.txt` · *(needs RA-8, TV-11)* · 2h
 
 ## Rakshita · Dataset B and data quality
 
@@ -37,6 +38,7 @@ Now
 - [ ] **RA-3** · Add dedup (same gene + hgvs_c + country) to Dataset B, with a test · `src/clean_papers.py`, `tests/test_dedup.py` (new) · 3h
 - [ ] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
 - [ ] **RA-5** · EAHAD rows → CSV; if no EAHAD access, extract an extra cohort from the list instead · `data/raw/papers/EAHAD_*.csv` · 6h
+- [ ] **RA-8** · Write a TabPFN wrapper `make_tabpfn()` that returns a scikit-learn-compatible classifier, with a test that is skipped if `tabpfn` is not installed · `src/tabpfn_model.py` (new), `tests/test_tabpfn.py` (new) · 5h
 
 Later
 - [ ] **RA-6** · Build `dataset_B.csv` from all paper CSVs, send problems back to extractors, upload to Drive · *(needs all paper CSVs)* · 5h
@@ -46,11 +48,12 @@ Later
 
 Now
 - [ ] **TV-1** · Create repo, add collaborators, create team Drive folder · 2h
-- [ ] **TV-2** · Download AlphaMissense, run `extract_alphamissense` · `data/reference/alphamissense_f8_f9.csv` · 2h
+- [x] **TV-2** · Download AlphaMissense, run `extract_alphamissense` · `data/reference/alphamissense_f8_f9.csv` · 2h
 - [ ] **TV-3** · Find 3+ non-European cohorts with per-patient tables · `docs/extraction_guide.md` (Extra cohorts table) · 4h
 - [ ] **TV-4** · Extract one cohort from TV-3 · `data/raw/papers/<Author><Year>.csv` · 4h
 - [ ] **TV-5** · 30+ real variants as parser tests; fix the parser where they fail · `tests/test_parser_cases.py` (new), `src/utils.py` · 4h
 - [x] **TV-6** · Confusion matrices and per-class recall · `src/reporting.py`, `src/train.py` · 2h
+- [ ] **TV-11** · Write a LightGBM wrapper `make_lightgbm()` with balanced class weights, with a test that is skipped if `lightgbm` is not installed · `src/lightgbm_model.py` (new), `tests/test_lightgbm.py` (new) · 3h
 - [ ] **TV-7** · Review PRs (ongoing) · 2h
 
 Later
@@ -93,6 +96,8 @@ Later
 | `dataset_B.csv` | RA-6 | TV-9, PE-7, PE-8 |
 | domains, Grantham, conservation | MA-3, MA-4, MA-5 | TV-9 |
 | `features_*.csv` | TV-9 | NI-5, PE-8 |
+| `src/tabpfn_model.py` | RA-8 | NI-6 |
+| `src/lightgbm_model.py` | TV-11 | NI-6 |
 
 Generated CSVs are not in git: share them in the Drive `processed/` folder and post in the group chat.
 
