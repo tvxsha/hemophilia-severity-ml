@@ -49,7 +49,7 @@ Later
 Now
 - [ ] **TV-1** · Create repo, add collaborators, create team Drive folder · 2h
 - [x] **TV-2** · Download AlphaMissense, run `extract_alphamissense` · `data/reference/alphamissense_f8_f9.csv` · 2h
-- [ ] **TV-3** · Find 3+ non-European cohorts with per-patient tables · `docs/extraction_guide.md` (Extra cohorts table) · 4h
+- [x] **TV-3** · Find 3+ non-European cohorts with per-patient tables · `docs/extraction_guide.md` (Extra cohorts table) · 4h
 - [ ] **TV-4** · Extract one cohort from TV-3 · `data/raw/papers/<Author><Year>.csv` · 4h
 - [ ] **TV-5** · 30+ real variants as parser tests; fix the parser where they fail · `tests/test_parser_cases.py` (new), `src/utils.py` · 4h
 - [x] **TV-6** · Confusion matrices and per-class recall · `src/reporting.py`, `src/train.py` · 2h
