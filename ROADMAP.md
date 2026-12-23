@@ -57,6 +57,7 @@ Now
 - [x] **TV-11** · Write a LightGBM wrapper `make_lightgbm()` with balanced class weights, with a test that is skipped if `lightgbm` is not installed · `src/lightgbm_model.py` (new), `tests/test_lightgbm.py` (new) · 3h
 - [ ] **TV-7** · Review PRs (ongoing) · 2h
 - [x] **TV-12** · Decide how to handle compound severity labels (Moderate/Severe etc.) and fix `normalise_severity` · `src/utils.py`, `docs/decisions.md` · 2h
+- [x] **TV-13** · Flag bad variant notation in `clean_papers` (legacy numbering, missing `c.`/`p.` prefix, non-ASCII) · `src/validation.py` (new), `src/clean_papers.py`, `tests/test_validation.py` (new) · 2h
 Later
 - [x] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
 - [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3 to MA-5)* · 3h

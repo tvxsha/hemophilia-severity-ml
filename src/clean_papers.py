@@ -14,6 +14,7 @@ from src.config import (DATA_PAPERS, DATA_PROCESSED, DATA_REF, MASTER_COLUMNS,
 from src.utils import (infer_variant_type, normalise_severity, parse_factor_level,
                        severity_from_level)
 
+from src.validation import bad_hgvs_c, bad_hgvs_p, has_non_ascii
 
 def load_papers():
     files = sorted(DATA_PAPERS.glob("*.csv"))
@@ -60,6 +61,12 @@ def build():
         "no variant (hgvs_c empty and not inversion/large deletion)":
             df["hgvs_c"].isna() & ~df["variant_type"].isin(["inversion", "large_deletion"]),
         "duplicate record_id": df["record_id"].duplicated(keep=False),
+        "hgvs_c is not HGVS cDNA (must start with 'c.') - see docs/extraction_guide.md":
+            bad_hgvs_c(df["hgvs_c"], df["variant_type"]),
+        "hgvs_p is missing the 'p.' prefix - see docs/extraction_guide.md":
+            bad_hgvs_p(df["hgvs_p"]),
+        "non-ASCII character in hgvs_c or hgvs_p (use '>' not the arrow)":
+            has_non_ascii(df["hgvs_c"], df["hgvs_p"]),
     }
     for reason, mask in checks.items():
         bad = df[mask].assign(problem=reason)
