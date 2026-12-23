@@ -25,6 +25,7 @@ Now
 - [ ] **NI-2** · Extract Atik et al. 2020 (Turkey, 270 HA) · `data/raw/papers/Atik2020.csv` · 6h
 - [ ] **NI-3** · Add the variant-type rule baseline (null variants → severe) · `src/models.py` · 3h
 - [ ] **NI-4** · Hyperparameter tuning with nested grouped CV, as its own script `python -m src.tune` · `src/tune.py` (new) · 5h
+- [ ] **NI-7** · Use CDC's own `Variant Type` column for Dataset A instead of inferring; match case-insensitively, split inversions out via `Mechanism` · `src/clean_cdc.py` · 3h
 
 Later
 - [ ] **NI-5** · Final runs on real Dataset A (basic vs full, all vs missense-only) → `results/summary_A.md` · *(needs TV-9)* · 4h
@@ -55,7 +56,7 @@ Now
 - [x] **TV-6** · Confusion matrices and per-class recall · `src/reporting.py`, `src/train.py` · 2h
 - [ ] **TV-11** · Write a LightGBM wrapper `make_lightgbm()` with balanced class weights, with a test that is skipped if `lightgbm` is not installed · `src/lightgbm_model.py` (new), `tests/test_lightgbm.py` (new) · 3h
 - [ ] **TV-7** · Review PRs (ongoing) · 2h
-
+- [x] **TV-12** · Decide how to handle compound severity labels (Moderate/Severe etc.) and fix `normalise_severity` · `src/utils.py`, `docs/decisions.md` · 2h
 Later
 - [ ] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
 - [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3 to MA-5)* · 3h

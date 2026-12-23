@@ -18,3 +18,15 @@ Each person writes only under their own heading. Add the date to each decision.
 ## Niveditha
 
 ## Tvisha
+- TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.
+  CHAMP and CHBMP record severity as reported across patients, so some values read
+  "Moderate/Severe", "Mild/Moderate" or "Variable". The word order carries no meaning —
+  CHBMP holds both "Severe/Moderate" (18 rows) and "Moderate/Severe" (3 rows) — so taking
+  the first word labelled the same finding two different ways in one file. A variant with
+  no single true label is dropped: `normalise_severity` returns NaN and `clean_cdc.py`
+  already drops rows with no severity.
+  Cost: 126 F8 and 29 F9 discordant variants, plus 10 CHBMP "Variable". Dataset A keeps
+  3,652 F8 and 1,156 F9 labelled variants, 4,808 in total.
+  For the report: these are precisely the variants where genotype does not determine
+  phenotype, which is part of what the project is studying — worth naming as an exclusion
+  rather than hiding.

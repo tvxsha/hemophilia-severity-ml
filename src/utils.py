@@ -79,19 +79,28 @@ def severity_from_level(pct):
     return np.nan
 
 
+_SEVERITY_STEMS = (("severe", "sev"), ("moderate", "mod"), ("mild", "mil"))
+
+
 def normalise_severity(value):
-    """Map free-text severity ('Severe', 'mod', 'Mild ') to mild/moderate/severe."""
+    """Map a reported severity to mild/moderate/severe, or NaN if there isn't one.
+
+    A value that names more than one severity is dropped rather than resolved.
+    CHAMP and CHBMP record variants reported at different severities in
+    different patients ("Moderate/Severe", "Severe/Moderate/Mild", "Variable"),
+    and the order the curator happened to write them in carries no meaning --
+    CHBMP holds both "Severe/Moderate" and "Moderate/Severe". Such a variant
+    has no single true label, so training on one would teach the model
+    something false. See docs/decisions.md (TV-12, 2026-12-23).
+    """
     if pd.isna(value):
         return np.nan
     text = str(value).strip().lower()
-    if text.startswith("sev"):
-        return "severe"
-    if text.startswith("mod"):
-        return "moderate"
-    if text.startswith("mil"):
-        return "mild"
-    return np.nan
-
+    # "non-severe" names a group (mild or moderate), not one severity.
+    if re.search(r"\b(non|not)[\s-]?sev", text):
+        return np.nan
+    found = {level for level, stem in _SEVERITY_STEMS if re.search(rf"\b{stem}", text)}
+    return found.pop() if len(found) == 1 else np.nan
 
 def parse_protein_change(hgvs_p):
     """Return (ref_aa, position, alt_aa) in one-letter code, or (None, None, None).
