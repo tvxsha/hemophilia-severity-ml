@@ -17,6 +17,19 @@ Each person writes only under their own heading. Add the date to each decision.
 
 ## Niveditha
 
+- NI-7 · 2026-12-23 · Dataset A variant types come from the CDC's own curated Variant Type column, not inferred from HGVS.
+  The inference disagreed with the CDC on about 4% of rows (frameshifts called nonsense, large
+  structural changes called small indels or splice), and those are null variants, which the NI-3
+  baseline depends on. Mapping: Missense, Nonsense, Frameshift, Synonymous as named; Splice site
+  change → splice; Small structural change → inframe_indel; Large structural change → inversion
+  if Mechanism says Inversion, large_deletion if it says Deletion, otherwise other (large
+  duplications and insertions are not deletions); Promoter, 5'UTR and 3'UTR → other.
+  Capitalisation differs inside CHBMP, so matching is case-insensitive.
+  Result (4,808 variants): missense 2,244, frameshift 1,171, nonsense 537, splice 427,
+  large_deletion 204, inframe_indel 105, other 87, synonymous 28, inversion 5.
+  Dataset B still infers types from HGVS (extraction guide, step 6), so A and B get their types
+  from different sources.
+
 ## Tvisha
 
 - TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.

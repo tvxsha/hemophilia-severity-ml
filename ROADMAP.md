@@ -31,6 +31,8 @@ Later
 - [ ] **NI-5** · Final runs on real Dataset A (basic vs full, all vs missense-only) → `results/summary_A.md` · *(needs TV-9)* · 4h
 - [ ] **NI-6** · Add TabPFN and LightGBM to `get_models()` and to `requirements.txt`; check both run on dummy data · `src/models.py`, `requirements.txt` · *(needs RA-8, TV-11)* · 2h
 
+- [x] **NI-7** · Use the CDC's curated Variant Type column for Dataset A instead of inferring it from HGVS · `src/clean_cdc.py`, `docs/decisions.md` · 2h
+
 ## Rakshita · Dataset B and data quality
 
 Now
