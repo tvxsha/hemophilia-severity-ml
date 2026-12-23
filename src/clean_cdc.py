@@ -21,15 +21,25 @@ from src.utils import infer_variant_type, normalise_severity
 CDC_DIR = DATA_RAW / "cdc"
 FILES = {"F8": CDC_DIR / "CHAMP.xlsx", "F9": CDC_DIR / "CHBMP.xlsx"}
 
-# TODO (task T1.1): replace each "TODO" with the exact column name printed by --inspect.
-# If CHAMP and CHBMP use different names, split this into one map per gene.
-COLUMN_MAP = {
-    "TODO_hgvs_c": "hgvs_c",        # cDNA change, e.g. c.6046C>T
-    "TODO_hgvs_p": "hgvs_p",        # protein change, e.g. p.Arg2016Trp
-    "TODO_severity": "severity",    # reported severity (mild / moderate / severe)
-    "TODO_reference": "reference",  # first-report reference
-}
+# The real data is on one sheet per file, not the first sheet (that is a table of contents).
+SHEETS = {"F8": "CHAMP Variant List", "F9": "CHBMP Variant List"}
 
+# CHAMP and CHBMP name their columns differently, so each gene has its own map.
+# Header text is matched after collapsing line breaks and extra spaces.
+COLUMN_MAP = {
+    "F8": {
+        "HGVS cDNA": "hgvs_c",
+        "HGVS Protein": "hgvs_p",
+        "Reported Clinical Severity": "severity",
+        "Reference Number": "reference",
+    },
+    "F9": {
+        "HGVS cDNA Name": "hgvs_c",
+        "HGVS Protein Name": "hgvs_p",
+        "Reported Severity": "severity",
+        "Reference Number": "reference",
+    },
+}
 
 def inspect():
     for gene, path in FILES.items():
@@ -42,16 +52,16 @@ def inspect():
             print("columns:", list(df.columns))
             print(df.head(3).to_string())
 
-
-def load_gene(gene, path, sheet=0):
-    missing = [k for k in COLUMN_MAP if k.startswith("TODO")]
-    if missing:
-        raise SystemExit("Fill COLUMN_MAP in src/clean_cdc.py first (run with --inspect).")
-    df = pd.read_excel(path, sheet_name=sheet)
-    df = df.rename(columns=COLUMN_MAP)[list(COLUMN_MAP.values())]
+def load_gene(gene, path):
+    df = pd.read_excel(path, sheet_name=SHEETS[gene])
+    df.columns = [" ".join(str(c).split()) for c in df.columns]
+    wanted = COLUMN_MAP[gene]
+    absent = [c for c in wanted if c not in df.columns]
+    if absent:
+        raise SystemExit(f"[{gene}] columns not found: {absent}\nFound: {list(df.columns)}")
+    df = df.rename(columns=wanted)[list(wanted.values())]
     df["gene"] = gene
     return df
-
 
 def majority_label(group):
     """One label per variant: the most common one; ties are dropped (NaN)."""
@@ -66,8 +76,10 @@ def build():
     if not frames:
         raise SystemExit(f"No CDC files found in {CDC_DIR}")
     df = pd.concat(frames, ignore_index=True)
+    df = df.dropna(subset=["hgvs_c"])
 
     df["hgvs_c"] = df["hgvs_c"].astype(str).str.strip()
+    df["reference"] = df["reference"].astype(str)
     df["severity"] = df["severity"].map(normalise_severity)
     df["variant_type"] = [infer_variant_type(c, p) for c, p in zip(df["hgvs_c"], df["hgvs_p"])]
 
