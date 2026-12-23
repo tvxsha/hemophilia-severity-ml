@@ -25,13 +25,11 @@ Now
 - [ ] **NI-2** · Extract Atik et al. 2020 (Turkey, 270 HA) · `data/raw/papers/Atik2020.csv` · 6h
 - [ ] **NI-3** · Add the variant-type rule baseline (null variants → severe) · `src/models.py` · 3h
 - [ ] **NI-4** · Hyperparameter tuning with nested grouped CV, as its own script `python -m src.tune` · `src/tune.py` (new) · 5h
-- [ ] **NI-7** · Use CDC's own `Variant Type` column for Dataset A instead of inferring; match case-insensitively, split inversions out via `Mechanism` · `src/clean_cdc.py` · 3h
+- [x] **NI-7** · Use CDC's own `Variant Type` column for Dataset A instead of inferring; match case-insensitively, split inversions out via `Mechanism` · `src/clean_cdc.py` · 3h
 
 Later
 - [ ] **NI-5** · Final runs on real Dataset A (basic vs full, all vs missense-only) → `results/summary_A.md` · *(needs TV-9)* · 4h
 - [ ] **NI-6** · Add TabPFN and LightGBM to `get_models()` and to `requirements.txt`; check both run on dummy data · `src/models.py`, `requirements.txt` · *(needs RA-8, TV-11)* · 2h
-
-- [x] **NI-7** · Use the CDC's curated Variant Type column for Dataset A instead of inferring it from HGVS · `src/clean_cdc.py`, `docs/decisions.md` · 2h
 
 ## Rakshita · Dataset B and data quality
 
