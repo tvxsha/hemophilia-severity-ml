@@ -58,7 +58,7 @@ Now
 - [ ] **TV-7** · Review PRs (ongoing) · 2h
 - [x] **TV-12** · Decide how to handle compound severity labels (Moderate/Severe etc.) and fix `normalise_severity` · `src/utils.py`, `docs/decisions.md` · 2h
 Later
-- [ ] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
+- [x] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
 - [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3 to MA-5)* · 3h
 - [ ] **TV-10** · One command that rebuilds everything from raw data · `src/run_all.py` (new) · *(needs TV-9)* · 3h
 
