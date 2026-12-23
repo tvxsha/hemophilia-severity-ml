@@ -4,15 +4,79 @@
 2. One row per **patient**. If the paper says "variant X in 4 patients", add 4 rows.
 3. `record_id`: `<FirstAuthorYear>-001`, `-002`, …
 4. `gene`: `F8` or `F9`.
-5. `hgvs_c`, `hgvs_p`: copy exactly as printed. If the paper uses old (mature-protein) numbering, say so in the PR; Maria converts it in MA-6.
-6. `variant_type`: leave blank, except `inversion` (with `inv22` or `inv1` in `hgvs_c`) or `large_deletion`.
+5. `hgvs_c`, `hgvs_p`: must be in HGVS form — read **Variant notation** below before you start. Do not copy legacy numbering through unconverted; convert it while you still have the paper open.
+6. `variant_type`: leave blank and let the parser work it out from the HGVS, except `inversion` (put `inv22` or `inv1` in `hgvs_c`) and `large_deletion`, which it cannot tell from the text alone. Filling it in correctly does no harm, but a wrong value overrides the parser.
 7. `factor_level_pct`: FVIII/FIX activity in % if given (`<1` is fine).
 8. `severity`: as written in the paper (used only when there is no factor level).
 9. `country`: the patients' country. Leave `region` blank. If the country is new, ask Peehu to add it to `region_map.csv`.
 10. `source`: same as the file name. `reference`: the DOI.
-11. Check each distinct `hgvs_c` on https://variantvalidator.org (transcript `NM_000132.3` for F8, `NM_000133.4` for F9). Fix typos.
+11. Check each distinct `hgvs_c` on https://variantvalidator.org (transcript `NM_000132.3` for F8, `NM_000133.4` for F9). If it does not validate, your notation is wrong — fix it before opening the PR. This is the step that catches legacy numbering, so do not skip it.
 12. Run `python -m src.clean_papers` and fix everything listed for your file in `data/processed/dataset_B_problems.csv`.
 13. Ask a teammate to spot-check 10 rows against the paper before merging.
+
+## Variant notation
+
+This is where a first extraction usually goes wrong, so it is worth two minutes.
+
+Everything downstream keys on these two columns: the parser reads the amino acid
+change out of `hgvs_p`, the AlphaMissense score is looked up from it, dedup matches
+on `hgvs_c`, and cross-validation groups folds by `hgvs_c` so the same variant never
+appears in training and test at once. A row in the wrong notation does not fail
+loudly — it silently loses its features and can never be matched against the same
+variant from another cohort.
+
+| Column | Required form | Right | Wrong |
+|---|---|---|---|
+| `hgvs_c` | starts with `c.`, plain `>` | `c.653A>C` | `30105A→C`, `653A>C`, `g.30105A>C` |
+| `hgvs_p` | starts with `p.`, three- or one-letter | `p.Thr264Pro`, `p.T264P` | `Thr264Pro`, `218Thr>Pro` |
+
+Three traps:
+
+**Use `>`, not `→`.** Copying from a PDF usually brings the arrow character across.
+Nothing in the pipeline reads it. The same goes for any other non-ASCII character
+that comes along for the ride.
+
+**Protein positions are precursor numbering, not mature-protein numbering.** Older
+papers often number from the start of the mature protein, after the signal peptide
+has been cut off. We use the precursor, because that is what UniProt and
+AlphaMissense use. A negative position such as `Arg-4Trp` is proof you are looking
+at mature numbering — the precursor has no residue before 1.
+
+- F9: mature + 46 = precursor (28-residue signal peptide + 18-residue propeptide)
+- F8: mature + 19 = precursor (19-residue signal peptide)
+
+**Bare numbers in the thousands are genomic, not cDNA.** `30105`, `6428`, `17689`
+with no `c.` in front are positions in a legacy genomic scheme.
+
+### Converting legacy numbering
+
+The CDC files from NI-1 are a conversion table. Open `CHAMP.xlsx` or `CHBMP.xlsx`
+from the Drive folder and go to the Variant List sheet:
+
+- **CHBMP (F9)**: `Yoshitake Nucleotide No.` sits beside `HGVS cDNA Name`, and
+  `Mature Protein Change` beside `HGVS Protein Name`.
+- **CHAMP (F8)**: `hg19 Coordinates` sits beside `HGVS cDNA`, and `Mature Protein`
+  beside `HGVS Protein`.
+
+Find your number in the legacy column and copy the HGVS values off the same row.
+That is authoritative, and it fixes the cDNA position and the protein change in one
+step.
+
+If a variant is not in the CDC list, put it through https://variantvalidator.org
+(`NM_000132.3` for F8, `NM_000133.4` for F9). If it still will not resolve, ask in
+the group chat rather than guessing.
+
+### Patients with no variant found
+
+Some papers include patients in whom no causative variant was identified. Leave
+those out of the CSV and say in the PR how many you dropped and why — an empty
+`hgvs_c` gets flagged by `clean_papers` and otherwise looks like a mistake.
+
+### Worked example
+
+`data/raw/papers/Radic2012.csv` is the shape to copy: 55 patients, one row each,
+HGVS throughout, `large_deletion` set by hand where the notation could not express
+it.
 
 ## Extra cohorts
 
