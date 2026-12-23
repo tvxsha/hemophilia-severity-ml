@@ -1,0 +1,16 @@
+record_id,gene,hgvs_c,hgvs_p,variant_type,factor_level_pct,severity,country,region,source,reference
+NorthIndiaHB-002,F9,c.790A>C,p.(Thr264Pro),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-004,F9,c.191G>A,p.(Cys64Tyr),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-005,F9,c.1187G>A,p.(Cys396Tyr),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-006,F9,c.412A>G,p.(Asn138Asp),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-007,F9,c.942T>G,p.(His314Gln),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-008,F9,c.412A>G,p.(Asn138Asp),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-009,F9,c.846T>A,p.(His282Gln),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-011,F9,c.509G>A,p.(Cys170Tyr),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-012,F9,c.127C>T,p.(Arg43Trp),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-013,F9,c.880C>T,p.(Arg294*),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-014,F9,c.223C>T,p.(Arg75*),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-015,F9,c.520+1G>A,,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-016,F9,c.1059_1068del,p.(Ser354Glufs*11),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-017,F9,c.223C>T,p.(Arg75*),,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-018,F9,c.223C>T,p.(Arg75*),,<1,severe,India,,NorthIndiaHB,PMID:15590401
