@@ -1,19 +1,16 @@
 record_id,gene,hgvs_c,hgvs_p,variant_type,factor_level_pct,severity,country,region,source,reference
-NorthIndiaHB-001,F9,,,,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-002,F9,30105A→C,Thr218Pro,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-003,F9,,,,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-004,F9,6428G→A,Cys18Tyr,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-005,F9,31170G→A,Cys350Tyr,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-006,F9,17689A→G,Asn92Asp,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-007,F9,30925T→G,His268Gln,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-008,F9,17689A→G,Asn92Asp,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-009,F9,30829T→A,His236Gln,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-010,F9,,,,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-011,F9,17786G→A,Cys124Tyr,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-012,F9,6364C→T,Arg-4Trp,missense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-013,F9,30863C→T,Arg248Ter,nonsense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-014,F9,6460C→T,Arg29Ter,nonsense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-015,F9,17798G→A,,splice,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-016,F9,31042-31051 del AAGTGGCTGG,,frameshift,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-017,F9,6460C→T,Arg29Ter,nonsense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
-NorthIndiaHB-018,F9,6460C→T,Arg29Ter,nonsense,<1,severe,India,South Asia,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-002,F9,30105A>C,Thr218Pro,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-004,F9,6428G>A,Cys18Tyr,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-005,F9,31170G>A,Cys350Tyr,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-006,F9,17689A>G,Asn92Asp,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-007,F9,30925T>G,His268Gln,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-008,F9,17689A>G,Asn92Asp,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-009,F9,30829T>A,His236Gln,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-011,F9,17786G>A,Cys124Tyr,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-012,F9,6364C>T,Arg-4Trp,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-013,F9,30863C>T,Arg248Ter,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-014,F9,6460C>T,Arg29Ter,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-015,F9,17798G>A,,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-016,F9,31042-31051 del AAGTGGCTGG,,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-017,F9,6460C>T,Arg29Ter,,<1,severe,India,,NorthIndiaHB,PMID:15590401
+NorthIndiaHB-018,F9,6460C>T,Arg29Ter,,<1,severe,India,,NorthIndiaHB,PMID:15590401
