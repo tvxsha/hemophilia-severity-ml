@@ -77,7 +77,7 @@ Later
 ## Peehu · Analysis and evaluation
 
 Now
-- [ ] **PE-1** · Extract North Indian hemophilia B families (Haematologica, 18 families) · `data/raw/papers/NorthIndiaHB.csv` · 4h
+- [x] **PE-1** · Extract North Indian hemophilia B families (Haematologica, 18 families) · `data/raw/papers/NorthIndiaHB.csv` · 4h
 - [ ] **PE-2** · Extract Li et al. 2023 (Guangzhou, 193 HA + HB) · `data/raw/papers/Li2023.csv` · 6h
 - [ ] **PE-3** · Keep the country → region map up to date (others ask you to add countries) · `data/reference/region_map.csv` · 1h
 - [ ] **PE-4** · EDA notebooks on dummy data: class counts per gene and region, variant-type mix · `notebooks/01_eda_A.ipynb`, `02_eda_B.ipynb` (new) · 5h
