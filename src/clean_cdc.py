@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import DATA_PROCESSED, DATA_RAW, MASTER_COLUMNS
-from src.utils import infer_variant_type, normalise_severity
+from src.utils import normalise_severity
 
 CDC_DIR = DATA_RAW / "cdc"
 FILES = {"F8": CDC_DIR / "CHAMP.xlsx", "F9": CDC_DIR / "CHBMP.xlsx"}
@@ -32,12 +32,16 @@ COLUMN_MAP = {
         "HGVS Protein": "hgvs_p",
         "Reported Clinical Severity": "severity",
         "Reference Number": "reference",
+        "Variant Type": "cdc_variant_type",
+        "Mechanism": "cdc_mechanism",
     },
     "F9": {
         "HGVS cDNA Name": "hgvs_c",
         "HGVS Protein Name": "hgvs_p",
         "Reported Severity": "severity",
         "Reference Number": "reference",
+        "Variant Type": "cdc_variant_type",
+        "Mechanism": "cdc_mechanism",
     },
 }
 
@@ -51,6 +55,28 @@ def inspect():
             print(f"\n[{gene}] {path.name} | sheet '{name}'")
             print("columns:", list(df.columns))
             print(df.head(3).to_string())
+
+def cdc_variant_type(vtype, mechanism):
+    """Map the CDC's own curated 'Variant Type' (+ 'Mechanism') to our VARIANT_TYPES.
+
+    The CDC spells the same category differently ("Frameshift" / "frameshift",
+    "Structure" / "structural"), so compare lower-case.
+    """
+    v = " ".join(str(vtype).split()).lower()
+    m = " ".join(str(mechanism).split()).lower()
+    if v.startswith("large"):  # >50 bp
+        if "inversion" in m:
+            return "inversion"
+        if "deletion" in m:
+            return "large_deletion"
+        return "other"  # large duplication / insertion: not a deletion
+    for prefix, label in [("missense", "missense"), ("nonsense", "nonsense"),
+                          ("frameshift", "frameshift"), ("splice", "splice"),
+                          ("small", "inframe_indel"), ("synonymous", "synonymous")]:
+        if v.startswith(prefix):
+            return label
+    return "other"  # promoter, 5'UTR, 3'UTR
+
 
 def load_gene(gene, path):
     df = pd.read_excel(path, sheet_name=SHEETS[gene])
@@ -81,7 +107,8 @@ def build():
     df["hgvs_c"] = df["hgvs_c"].astype(str).str.strip()
     df["reference"] = df["reference"].astype(str)
     df["severity"] = df["severity"].map(normalise_severity)
-    df["variant_type"] = [infer_variant_type(c, p) for c, p in zip(df["hgvs_c"], df["hgvs_p"])]
+    df["variant_type"] = [cdc_variant_type(v, m)
+                          for v, m in zip(df["cdc_variant_type"], df["cdc_mechanism"])]
 
     before = len(df)
     labels = df.groupby(["gene", "hgvs_c"])["severity"].agg(majority_label)
