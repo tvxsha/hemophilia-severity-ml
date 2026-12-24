@@ -45,11 +45,25 @@ Each person writes only under their own heading. Add the date to each decision.
   phenotype, which is part of what the project is studying — worth naming as an exclusion
   rather than hiding.
 
-- TV-8 · 2026-12-23 · AlphaMissense covers 2,245 of 2,246 missense variants in Dataset A (99.96%), against a 90% target.
-  F8 1,616/1,617 and F9 629/629. Checked with `python -m src.check_alphamissense`, which uses the
-  same lookup key as `features.py`, so this is the coverage the model actually gets.
-  The one miss, F8 `c.6910G>A p.(Gln2304Arg)`, is an error in CHAMP: codon 2304 starts at c.6910,
-  Gln codons begin with C, and GGA→AGA gives the reported Arg — so it should read p.(Gly2304Arg).
-  AlphaMissense and UniProt both have Gly there. Left uncorrected in our pipeline; `am_missing`
-  flags it. Worth submitting via the CHAMP Submission Form tab.
-  Note: missense is 2,246 of 4,808 rows, so am_score is absent for 53% of Dataset A by construction.
+- TV-8 · 2026-12-24 · AlphaMissense covers 2,239 of 2,244 missense variants in Dataset A (99.8%),
+  against a 90% target. F8 1,610/1,611 and F9 629/633. Checked with
+  `python -m src.check_alphamissense`, which uses the same lookup key as `features.py`.
+  Rerun after NI-7 moved Dataset A's variant types to the CDC's curated column. The earlier
+  figure (2,245/2,246, 99.96%) was measured against inferred types. Coverage reads lower because
+  the measurement got more accurate, not the data worse: four F9 missense variants that the
+  parser used to drop into `other` are now counted as missense, and counted as unscored.
+  All 5 misses are errors in the CDC files, not in our pipeline. Each is confirmed by working
+  the stated cDNA change through the genetic code:
+    - CHAMP, F8  c.6910G>A  p.(Gln2304Arg)  -> should be p.(Gly2304Arg). Codon 2304 starts at
+      c.6910; Gln codons begin with C, so a G>A there is impossible, and GGA->AGA gives the
+      reported Arg. AlphaMissense and UniProt both have Gly at 2304.
+    - CHBMP, F9  c.873G>T   p.(Glu291As)    -> p.(Glu291Asp)   ("Asp" truncated)
+    - CHBMP, F9  c.1005C>G  p.(Cvs335Trp)   -> p.(Cys335Trp)   ("Cys" mistyped)
+    - CHBMP, F9  c.1123C>A  p.(Pro375The)   -> p.(Pro375Thr)   ("Thr" mistyped)
+    - CHBMP, F9  c.236A>G   p.(Glu79Glyf)   -> p.(Glu79Gly)    (stray "f")
+  The four CHBMP ones are all single-character slips in the HGVS Protein Name column, which
+  suggests a transcription problem in that column rather than four independent mistakes.
+  Left uncorrected in our pipeline -- we do not silently rewrite a source database, and
+  `am_missing` flags all five. Submitted to CDC via the Submission Form tab of each file.
+  Note: missense is 2,244 of 4,808 rows, so am_score is absent for 53% of Dataset A by
+  construction.
