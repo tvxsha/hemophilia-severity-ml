@@ -67,3 +67,62 @@ Each person writes only under their own heading. Add the date to each decision.
   `am_missing` flags all five. Submitted to CDC via the Submission Form tab of each file.
   Note: missense is 2,244 of 4,808 rows, so am_score is absent for 53% of Dataset A by
   construction.
+
+  - TV-5 · 2026-12-22 · The HGVS parser accepts every protein notation papers actually print, not
+  just the three-letter form.
+  53 cases taken verbatim from Radic 2012, Bach 2025, Jiang 2025 and Munkhuu 2024 were run
+  against the parser and 10 failed. Papers do not agree on notation: one-letter codes (p.V30I),
+  three-letter (p.Val30Ile), bracketed (p.(Val30Ile)), mixtures (p.(Arg1985P)), and stop written
+  as *, Ter, X or the word "stop".
+  The one-letter failures were the serious ones. Those rows parsed to (None, None, None), so they
+  lost their reference and alternate residue, which empties delta_hydro, delta_volume,
+  delta_charge and the AlphaMissense lookup. Radic 2012 alone has 41 such rows, and nothing
+  anywhere reported a problem.
+  Also fixed: deletions written with unknown breakpoints (c.418-?_864+?del, Bach 2025) were being
+  typed as small in-frame indels rather than large deletions.
+  Limitation kept deliberately: a whole-exon deletion whose protein change reads
+  p.Ala173_Gly242delfs*5 (Radic 2012, case 51) cannot be told from a small frameshift by string
+  alone, so extractors must set variant_type=large_deletion by hand. Recorded as a test so nobody
+  rediscovers it.
+
+- TV-13 · 2026-12-23 · clean_papers rejects variant notation that is not HGVS instead of accepting
+  it quietly.
+  PE-1 is the case for it. The first version of NorthIndiaHB.csv used legacy Yoshitake genomic
+  numbering throughout (30105A→C), mature-protein positions, and no p. prefix. clean_papers
+  reported 3 problems, none of them the real one. The second version reported 0 problems while
+  still being wrong, and because variant_type had correctly been left blank for the parser to
+  infer, nine missense rows came through typed as "other".
+  So a paper CSV can look completely clean and be unusable. The guide helps people who read it;
+  the check catches people who do not.
+  Three checks, kept in src/validation.py so RA-3's dedup work in clean_papers.py does not
+  collide with them: hgvs_c must start with "c." unless the variant is an inversion or large
+  deletion; a non-empty hgvs_p must start with "p."; neither may hold a non-ASCII character,
+  because copying out of a PDF brings the arrow (U+2192) across instead of ">".
+  Verified against the real files: all 15 rows of the PE-1 submission are flagged, all 55 rows of
+  Radic2012.csv pass.
+
+- Baseline · 2026-12-23 · First end-to-end run on real Dataset A. Provisional, recorded for
+  comparison — not a result, and not to be quoted.
+  Measured before NI-7, so variant types were inferred rather than CDC-curated, and before
+  MA-3/MA-4/MA-5, so features_full_A had no domain, Grantham or conservation columns
+  (conservation was all-NaN and dropped by the imputer, so 59 columns became 58). NI-5 supersedes
+  all of it.
+  4,808 variants, 58 features, 5-fold StratifiedGroupKFold:
+    macro-F1   logreg 0.555 | xgboost 0.545 | svm 0.528 | random_forest 0.525 | majority 0.260
+    recall     (mild / moderate / severe)
+      logreg         0.694 / 0.382 / 0.672
+      svm            0.674 / 0.319 / 0.669
+      xgboost        0.639 / 0.267 / 0.764
+      random_forest  0.623 / 0.243 / 0.748
+  Three things to re-check when NI-5 runs for real:
+  1. Logistic regression beat both tree models, which is unusual on tabular data. Most features
+     are sparse one-hots (20 reference residues, 20 alternates, 9 variant types) that linear
+     models handle and trees fragment, and 4,808 rows across 58 features is small enough for the
+     trees to fit noise. NI-4's tuning will say whether it survives.
+  2. Moderate is the bottleneck class at 0.24-0.38 recall. It is the narrow middle band (1-5%
+     factor activity) and the smallest class at 768. The trees buy their higher severe recall by
+     giving up on moderate almost entirely, which is what macro-F1 punishes and why logreg wins.
+     Part of this is the literature itself: studies recruit severe families (PE-1's cohort is
+     severe by design), so mild and moderate are under-sampled before we touch anything.
+  3. Grouping by hgvs_c does nothing on Dataset A, because every row is already a unique variant.
+     It only starts mattering on Dataset B, where several patients share a variant.
