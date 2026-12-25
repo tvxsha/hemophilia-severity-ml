@@ -30,6 +30,8 @@ Each person writes only under their own heading. Add the date to each decision.
   Dataset B still infers types from HGVS (extraction guide, step 6), so A and B get their types
   from different sources.
 
+- NI-3 · 2026-12-26 · Added a variant-type rule baseline called `variant_rule`. It predicts severe for null variants (nonsense, frameshift, large deletion and inversion) and predicts the most common severity among non-null variants in the training data for all other types. Splice variants are not included in the null set because some cause severe protein damage while others do not so they use the fallback prediction. If there are no non-null variants in the training data the model uses the overall training-set majority severity instead. This baseline uses variant type alone and does not consider other biological features. It serves as a simple benchmark to compare against the machine learning models and check whether they learn more than the basic relationship between variant type and severity.
+
 ## Tvisha
 
 - TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.
