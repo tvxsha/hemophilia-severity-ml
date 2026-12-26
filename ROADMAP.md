@@ -38,7 +38,7 @@ Now
 - [ ] **RA-2** · Extract CDC US hemophilia B cohort (229 patients) · `data/raw/papers/CDC_HB_US.csv` · 5h
 - [ ] **RA-3** · Add dedup (same gene + hgvs_c + country) to Dataset B, with a test · `src/clean_papers.py`, `tests/test_dedup.py` (new) · 3h
 - [ ] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
-- [ ] **RA-5** · EAHAD rows → CSV; if no EAHAD access, extract an extra cohort from the list instead · `data/raw/papers/EAHAD_*.csv` · 6h
+- [ ] **RA-5** · Extract Zahari et al. 2018 (Malaysia, F8 + F9, ~57 patients) — EAHAD holds no patient country, so Southeast Asia comes from a published cohort instead · `data/raw/papers/Zahari2018.csv` · 6h
 - [ ] **RA-8** · Write a TabPFN wrapper `make_tabpfn()` that returns a scikit-learn-compatible classifier, with a test that is skipped if `tabpfn` is not installed · `src/tabpfn_model.py` (new), `tests/test_tabpfn.py` (new) · 5h
 
 Later
@@ -55,12 +55,12 @@ Now
 - [x] **TV-5** · 30+ real variants as parser tests; fix the parser where they fail · `tests/test_parser_cases.py` (new), `src/utils.py` · 4h
 - [x] **TV-6** · Confusion matrices and per-class recall · `src/reporting.py`, `src/train.py` · 2h
 - [x] **TV-11** · Write a LightGBM wrapper `make_lightgbm()` with balanced class weights, with a test that is skipped if `lightgbm` is not installed · `src/lightgbm_model.py` (new), `tests/test_lightgbm.py` (new) · 3h
-- [ ] **TV-7** · Review PRs (ongoing) · 2h
+- [x] **TV-7** · Review PRs (ongoing) · 2h
 - [x] **TV-12** · Decide how to handle compound severity labels (Moderate/Severe etc.) and fix `normalise_severity` · `src/utils.py`, `docs/decisions.md` · 2h
 - [x] **TV-13** · Flag bad variant notation in `clean_papers` (legacy numbering, missing `c.`/`p.` prefix, non-ASCII) · `src/validation.py` (new), `src/clean_papers.py`, `tests/test_validation.py` (new) · 2h
 Later
 - [x] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
-- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3 to MA-5)* · 3h
+- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3, MA-4)* · 3h
 - [ ] **TV-10** · One command that rebuilds everything from raw data · `src/run_all.py` (new) · *(needs TV-9)* · 3h
 
 ## Maria · Biology features
@@ -84,6 +84,7 @@ Now
 - [ ] **PE-4** · EDA notebooks on dummy data: class counts per gene and region, variant-type mix · `notebooks/01_eda_A.ipynb`, `02_eda_B.ipynb` (new) · 5h
 - [ ] **PE-5** · SHAP summary plot for Random Forest and XGBoost · `src/explain.py` (new) · 3h
 - [ ] **PE-6** · Per-region macro-F1 chart with CIs + basic-vs-full chart · `src/plots.py` (new) · 3h
+- [ ] **PE-9** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs NI-1, RA-6)* · 3h
