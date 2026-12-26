@@ -4,7 +4,8 @@ Each person writes only under their own heading. Add the date to each decision.
 
 ## Rakshita
 
-- RA-1 · Does EAHAD record patient country? Is export allowed?
+- RA-1 · 2026-12-26 · EAHAD CFVDB will not be used for Dataset B extraction. Its October 2024 usage policy permits browsing and citation, but copying, downloading, storing, publishing or redistributing database contents requires prior written permission from the CFVDB Steering Group. Since we are not obtaining this permission, its patient-level records cannot be included in our research dataset. Additionally, the case details inspected did not provide a reliable patient-level country field. Country mentioned in an associated publication may describe the study cohort as a whole and cannot automatically be assigned to individual patients. This would introduce uncertainty into the geographic labels required for our leave-one-region-out evaluation. Instead, we will extract patient-level data from other eligible published cohorts whose data can be used in accordance with their publication terms.
+
 - RA-7 · Leave-one-region-out test regions and merges:
 
 ## Maria
