@@ -24,7 +24,7 @@ Now
 - [x] **NI-1** · Download CDC CHAMP + CHBMP, fill `COLUMN_MAP`, build `dataset_A.csv`, upload it to Drive · `src/clean_cdc.py` · 9h
 - [ ] **NI-2** · Extract Atik et al. 2020 (Turkey, 270 HA) · `data/raw/papers/Atik2020.csv` · 6h
 - [ ] **NI-3** · Add the variant-type rule baseline (null variants → severe) · `src/models.py` · 3h
-- [ ] **NI-4** · Hyperparameter tuning with nested grouped CV, as its own script `python -m src.tune` · `src/tune.py` (new) · 5h
+- [x] **NI-4** · Hyperparameter tuning with nested grouped CV, as its own script `python -m src.tune` · `src/tune.py` (new) · 5h
 - [x] **NI-7** · Use CDC's own `Variant Type` column for Dataset A instead of inferring; match case-insensitively, split inversions out via `Mechanism` · `src/clean_cdc.py` · 3h
 
 Later

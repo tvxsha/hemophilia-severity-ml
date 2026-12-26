@@ -30,6 +30,8 @@ Each person writes only under their own heading. Add the date to each decision.
   Dataset B still infers types from HGVS (extraction guide, step 6), so A and B get their types
   from different sources.
 
+NI-4 · 2026-12-26 · used nested grouped cv to tune model settings and evaluate performance separately. grouping keeps the same variant from appearing in both training and test sets, helping avoid data leakage. dummy data was used only to test the tuning pipeline, not to report model performance.
+
 ## Tvisha
 
 - TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.
