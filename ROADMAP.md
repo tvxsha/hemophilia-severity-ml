@@ -34,7 +34,7 @@ Later
 ## Rakshita · Dataset B and data quality
 
 Now
-- [ ] **RA-1** · Check if EAHAD records patient country and allows export; email the curator if not (do not scrape) · `docs/decisions.md` · 3h
+- [x] **RA-1** · Check if EAHAD records patient country and allows export; email the curator if not (do not scrape) · `docs/decisions.md` · 3h
 - [ ] **RA-2** · Extract CDC US hemophilia B cohort (229 patients) · `data/raw/papers/CDC_HB_US.csv` · 5h
 - [ ] **RA-3** · Add dedup (same gene + hgvs_c + country) to Dataset B, with a test · `src/clean_papers.py`, `tests/test_dedup.py` (new) · 3h
 - [ ] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
