@@ -33,6 +33,8 @@ Each person writes only under their own heading. Add the date to each decision.
 
 NI-4 · 2026-12-26 · used nested grouped cv to tune model settings and evaluate performance separately. grouping keeps the same variant from appearing in both training and test sets, helping avoid data leakage. dummy data was used only to test the tuning pipeline, not to report model performance.
 
+NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemophilia severity. null variants are predicted as severe while other variants are assigned the most common severity among non-null variants in the training data. splice variants are not treated as null variants since their effects can vary. if no non-null variants are available in the training data the baseline falls back to the overall majority severity.
+
 ## Tvisha
 
 - TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.
