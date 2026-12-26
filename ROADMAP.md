@@ -71,6 +71,7 @@ Now
 - [ ] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
 - [ ] **MA-4** · Grantham distance feature, with a test · `src/grantham.py` (new), `src/features.py`, `tests/test_grantham.py` (new) · 3h
 - [ ] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
+- [ ] **MA-8** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
 - [ ] **MA-6** · Check 100 random Dataset A variants with VariantValidator; convert flagged old numbering · *(needs NI-1)* · 4h
@@ -84,7 +85,6 @@ Now
 - [ ] **PE-4** · EDA notebooks on dummy data: class counts per gene and region, variant-type mix · `notebooks/01_eda_A.ipynb`, `02_eda_B.ipynb` (new) · 5h
 - [ ] **PE-5** · SHAP summary plot for Random Forest and XGBoost · `src/explain.py` (new) · 3h
 - [ ] **PE-6** · Per-region macro-F1 chart with CIs + basic-vs-full chart · `src/plots.py` (new) · 3h
-- [ ] **PE-9** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs NI-1, RA-6)* · 3h
