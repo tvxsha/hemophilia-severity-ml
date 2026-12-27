@@ -22,7 +22,7 @@ Read the plots with care:
 
 Output (<tag> is the features file name [+ _missense]):
   results/shap_<tag>_bar.png                      mean |SHAP| per feature, both models side by side
-  results/shap_<tag>_<model>_beeswarm.png         one panel per severity class, per model
+  results/shap_<tag>_<model>_beeswarm.png         one panel per severity class, per model (same features, same order in every panel)
   results/shap_importance_<tag>.csv               mean |SHAP| for every model, feature and class
 """
 import argparse
@@ -85,6 +85,14 @@ def importance_table(name, values, feature_names, class_names):
     return pd.DataFrame(rows)
 
 
+def shared_feature_order(values, top):
+    """Column positions of the `top` features with the largest mean |SHAP| summed over
+    all severity classes, biggest first. Every class panel uses this one order, so the
+    mild, moderate and severe panels can be read side by side."""
+    total = np.abs(values).mean(axis=0).sum(axis=1)  # one number per feature
+    return np.argsort(-total, kind="stable")[:top]
+
+
 def save_bar_plot(tables, top, tag):
     """One panel per model: top features, bars stacked by severity class."""
     fig, axes = plt.subplots(1, len(tables), figsize=(7.5 * len(tables), 0.38 * top + 2.2), squeeze=False)
@@ -110,10 +118,13 @@ def save_bar_plot(tables, top, tag):
 
 def save_beeswarm_plot(name, values, Xs, feature_names, class_names, top, tag):
     """One beeswarm panel per severity class. Red dots = high feature value."""
+    order = shared_feature_order(values, top)
+    shown = [feature_names[i] for i in order]
     panels = []
     for k, cls in enumerate(class_names):
-        shap.summary_plot(values[:, :, k], Xs, feature_names=feature_names,
-                          max_display=top, show=False)
+        # sort=False keeps the order we give; without it each panel would re-rank its own features
+        shap.summary_plot(values[:, order, k], Xs.iloc[:, order], feature_names=shown,
+                          max_display=len(order), sort=False, show=False)
         buf = BytesIO()
         plt.gcf().savefig(buf, format="png", dpi=130, bbox_inches="tight")
         plt.close("all")
