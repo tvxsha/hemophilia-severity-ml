@@ -46,10 +46,18 @@ NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemo
   large deletions (not confirmed), 13 with no mutation found, 95 sequence-variant families that
   appear only in the Appendix.
 
-- Open question for the team: Inv22 is known to cause severe hemophilia A and the paper reports it
-  as the most common defect in severe patients, so the 110 inversion patients could be added as
-  "severe". I did not, because that is an inference and not something the paper states.
-  If the team decides to include them, it would add 110 rows to Dataset B for Turkey.
+-  Decision (reviewer, 2026-12-28): do not add the 110 inversion patients. Three reasons:
+  (1) cross-validation groups by hgvs_c and all 106 Inv22 patients share one value so 110 rows
+  would add 2 groups which is weight and not information
+  (2) West Asia already meets the RA-7
+  threshold at 42 rows with all three severity classes
+  (3) variant_rule predicts null -> severe,
+  so a West Asia set dominated by one inversion would score near-perfectly under leave-one-region-out
+  and say nothing about generalisation. This is also consistent with RA-5 which excluded the
+  Zahari 2018 inversions.
+  For the limitations section: Table 1 covers the novel variants only so our 42 rows are 71%
+  severe while the full cohort is 221/270 = 82% severe. West Asia is a leave-one-region-out test
+  region so this should be stated.
   The 42 rows rest on Turkey being in West Asia in region_map.csv (see PE-3).
 
 - Notation fixes: c. prefix added to 2936G>A, p. dot added to pG469E, c.7013del protein change
