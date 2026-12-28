@@ -37,6 +37,24 @@ NI-4 · 2026-12-26 · used nested grouped cv to tune model settings and evaluate
 
 NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemophilia severity. null variants are predicted as severe while other variants are assigned the most common severity among non-null variants in the training data. splice variants are not treated as null variants since their effects can vary. if no non-null variants are available in the training data the baseline falls back to the overall majority severity.
 
+- NI-2 · 2026-12-28 · Atik 2020 (Turkey) is extracted from Table 1 only: 42 rows out of 270 patients.
+  The paper gives severity per variant only for the 36 novel variants (Table 1). The Appendix
+  lists all 106 variants and their family counts, but no severity, and the text gives severity
+  only as totals (221 severe, 49 moderate or mild). The extraction guide says severity is "as
+  written in the paper", so rows without a stated severity were not included.
+  Left out (228 patients): 106 Inv22 and 4 Inv1 (severity not stated per patient), 10 suspected
+  large deletions (not confirmed), 13 with no mutation found, 95 sequence-variant families that
+  appear only in the Appendix.
+
+- Open question for the team: Inv22 is known to cause severe hemophilia A and the paper reports it
+  as the most common defect in severe patients, so the 110 inversion patients could be added as
+  "severe". I did not, because that is an inference and not something the paper states.
+  If the team decides to include them, it would add 110 rows to Dataset B for Turkey.
+  The 42 rows rest on Turkey being in West Asia in region_map.csv (see PE-3).
+
+- Notation fixes: c. prefix added to 2936G>A, p. dot added to pG469E, c.7013del protein change
+  taken from VariantValidator (p.L2338Rfs*57, the paper prints *42).
+
 ## Tvisha
 
 - TV-12 · 2026-12-23 · Variants reported at more than one severity are dropped, not resolved to one class.
