@@ -11,6 +11,29 @@ Each person writes only under their own heading. Add the date to each decision.
 ## Maria
 
 - MA-5 · Conservation method:
+- MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
+  src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
+  Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
+  chimpanzee, mouse, rat, dog, cattle, pig, rabbit, chicken, frog, zebrafish. No accession is
+  hard-coded, so re-running picks up curation changes. Swiss-Prot is preferred; where a species has
+  no reviewed entry the script falls back to TrEMBL, skipping anything marked (Fragment) and
+  anything more than 20% off human length, which keeps out predicted partial sequences.
+  Each ortholog is aligned to the human sequence with a global pairwise alignment (BLOSUM62, gap
+  open -11, extend -1, end gaps free) rather than a full multiple alignment. We only ever need
+  scores indexed by human precursor position, which is what HGVS p. and the DOMAINS table use, and
+  this way the repo needs no external aligner. End gaps are free because termini are ragged across
+  species. Verified on synthetic sequences that substitutions land on the right human positions and
+  that an indel leaves positions unscored rather than shifting everything downstream.
+  Score is 1 - H/ln(20), H being the Shannon entropy of the residues in that column with gaps
+  excluded. 1 means every ortholog carries the human residue.
+  Known limitation, worth knowing before anyone reads the column: the number of sequences sets the
+  floor of the scale at 1 - ln(n)/ln(20). F9 aligned 11 sequences (floor 0.20) but F8 only 8
+  (floor 0.31), because fewer species have a full-length F8 on file - it is 2351 residues and the
+  B domain is long and poorly conserved. Observed minimums follow: F8 0.42, F9 0.38, though the
+  means are close at 0.85 and 0.82. So an F8 score and an F9 score are not strictly comparable.
+  n_seqs is written per row so this is visible in the data rather than hidden. Models see is_F8
+  alongside conservation and can condition on it; anyone comparing the column across genes by hand
+  should check n_seqs first.
 
 ## Peehu
 
