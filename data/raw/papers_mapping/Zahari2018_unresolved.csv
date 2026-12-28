@@ -1,0 +1,18 @@
+paper_patient_id,gene,hgvs_as_printed,protein_as_printed,severity_as_printed,issue,can_be_resolved,action_needed
+HA5,F8,c.3610InsA,p.N1204Kfs*2,Severe,"insertion at a single position, no flanking positions; same variant listed for HA5 and HA36",no,look up in CDC CHAMP and VariantValidator; ask supervisor
+HA36,F8,c.3610InsA,p.N1204Kfs*2,Severe,same as HA5,no,same as HA5
+HA9,F8,c.553DelAA,p.K185Rfs*14,Severe,two-base deletion given at one position,no,check CHAMP and VariantValidator
+HA11,F8,c.1007A>C | c.1008-1009 DelTG/GT,,Severe,two changes printed in one cell; donor splice site exon7/intron7; no protein,no,check PDF layout; ask supervisor
+HA17,F8,c.49464947 DelGT,p.G1649Efs*3,Severe,separator missing in printed coordinate,unknown,confirm in PDF; check VariantValidator
+HA45,F8,c.3175DelA | c.2383A>G,p.V1060*fs | p.R795G,Severe,two variants in one sample with one severity,no,ask supervisor how to record
+HA52,F8,c.4820InsA,p.T1609Nfs*3,Severe,insertion at a single position,no,check CHAMP and VariantValidator
+HA57,F8,c.2444DelAG,p.P817Yfs*9,Severe,two-base deletion given at one position,no,check CHAMP and VariantValidator
+HA6,F8,c.3629InsA,p.I1213Nfs*28,Severe,insertion at a single position,no,check CHAMP and VariantValidator
+HA23,F8,c.3629InsA,p.I1213Nfs*28,Severe,same as HA6,no,same as HA6
+HA27,F8,c.3629InsA,p.I1213Nfs*28,Severe,same as HA6,no,same as HA6
+HA40,F8,c.3629InsA,p.I1213Nfs*28,Severe,same as HA6,no,same as HA6
+HA8,F8,c.5998-1G>A,,Severe,patient IDs garbled in web table; assignment inferred from ethnicity counts,unknown,"check PDF; if confirmed, extract"
+HA44,F8,c.5998-1G>A,,Severe,same as HA8,unknown,same as HA8
+HA50,F8,c.5998-1G>A,,Severe,same as HA8,unknown,same as HA8
+HB7,F9,c.128G>A,p.R43Q,Moderate/Severe,severity printed once for HB7 and HB14 together; not assignable per patient,no,ask supervisor; do not assign
+HB14,F9,c.128G>A,p.R43Q,Moderate/Severe,same as HB7,no,same as HB7
