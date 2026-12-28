@@ -67,7 +67,7 @@ Later
 
 Now
 - [ ] **MA-1** · Extract Ray et al. 2024 (North India, 60 severe HA) · `data/raw/papers/Ray2024.csv` · 4h
-- [ ] **MA-2** · Extract Kulkarni et al. 2021 (Karnataka, 150 HB) · `data/raw/papers/Kulkarni2021.csv` · 6h
+- [x] **MA-2** · Extract Kulkarni et al. 2021 (Karnataka, 150 HB) · `data/raw/papers/Kulkarni2021.csv` · 6h
 - [x] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
 - [x] **MA-4** · Grantham distance feature, with a test · `src/grantham.py` (new), `src/features.py`, `tests/test_grantham.py` (new) · 3h
 - [x] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h

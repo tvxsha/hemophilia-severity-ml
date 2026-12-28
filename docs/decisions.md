@@ -11,7 +11,27 @@ Each person writes only under their own heading. Add the date to each decision.
 - RA-7 · Leave-one-region-out test regions and merges:
 
 ## Maria
-
+- MA-2 · 2026-12-28 · Kulkarni et al. 2021 extraction: where the other 60 patients went, and two
+  notation corrections. The paper studies 150 HB patients but reports an F9 mutation in only 90 of
+  them (60%); the remaining 60 had no mutation identified, so per the extraction guide they are not
+  in the CSV. The 90 split 15 mild / 26 moderate / 49 severe, which matches the paper's own
+  statement that 15, 26 and 49 patients per severity group carried mutations - a useful check,
+  since the rows were not built from that sentence.
+  There is no per-patient table in this paper. Table 3 gives, for each mutation, the m/M/S counts
+  and each patient's individual FIX concentration, so one listed concentration becomes one row.
+  Two pairs in Table 2 contradict the genetic code and were corrected rather than transcribed:
+  c.304C>T with p.Cys102Arg has reference and alternate swapped - c.304 is position 1 of codon 102
+  and no Cys codon starts with C, while CGT->TGT is Arg->Cys. Recorded as p.Arg102Cys. 2 patients.
+  c.314A>G with p.Gly143Arg cannot both be right, since c.314 is in codon 105. The genomic column
+  decides it: within an exon the genomic and cDNA positions must move together, and they do exactly
+  for exons 2, 6 and 8, but exon 5 gives +42 genomic against +156 cDNA. c.470G>A / p.Cys157Tyr is
+  self-consistent, so its exon-5 partner should be near c.428, which falls inside codon 143. So the
+  protein position is right and the cDNA was wrong. Recorded as c.427G>A, which gives GGA->AGA =
+  Gly143Arg. 4 patients. This is an inference, not something the paper states.
+  Two further inconsistencies were left alone because they do not affect any row: Table 2 gives
+  c.198A>T a frequency of 12 against Table 3's 11 patients, and c.*1110A>G 3 against 4. Both tables
+  still total 90, so the errors cancel. Table 3 was followed throughout, as the only source of
+  patient-level values.
 - MA-5 · Conservation method:
 - MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
   src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
