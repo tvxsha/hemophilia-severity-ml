@@ -70,12 +70,11 @@ Now
 - [ ] **MA-2** · Extract Kulkarni et al. 2021 (Karnataka, 150 HB) · `data/raw/papers/Kulkarni2021.csv` · 6h
 - [x] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
 - [x] **MA-4** · Grantham distance feature, with a test · `src/grantham.py` (new), `src/features.py`, `tests/test_grantham.py` (new) · 3h
-- [ ] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
+- [x] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
 - [ ] **MA-8** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
 - [ ] **MA-6** · Check 100 random Dataset A variants with VariantValidator; convert flagged old numbering · *(needs NI-1)* · 4h
-
 ## Peehu · Analysis and evaluation
 
 Now
@@ -88,7 +87,7 @@ Now
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs NI-1, RA-6)* · 3h
-- [ ] **PE-8** · Run leave-one-region-out on real Dataset B; regenerate plots and SHAP · *(needs TV-9, RA-7)* · 4h
+- [ ] **PE-8** · Run leave-one-region-out on real Dataset B; regenerate plots and SHA9d1a7b48cdfadcbce197P · *(needs TV-9, RA-7)* · 4h
 
 ## Hand-offs
 

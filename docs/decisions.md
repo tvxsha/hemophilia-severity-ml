@@ -13,7 +13,34 @@ Each person writes only under their own heading. Add the date to each decision.
 ## Maria
 
 - MA-5 · Conservation method:
-
+- MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
+  src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
+  Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
+  chimpanzee, mouse, rat, dog, cattle, pig, rabbit, chicken, frog, zebrafish. No accession is
+  hard-coded, so re-running picks up curation changes. Swiss-Prot is preferred; where a species has
+  no reviewed entry the script falls back to TrEMBL, skipping anything marked (Fragment) and
+  anything more than 20% off human length, which keeps out predicted partial sequences.
+  Each ortholog is aligned to the human sequence with a global pairwise alignment (BLOSUM62, gap
+  open -11, extend -1, end gaps free) rather than a full multiple alignment. We only ever need
+  scores indexed by human precursor position, which is what HGVS p. and the DOMAINS table use, and
+  this way the repo needs no external aligner. End gaps are free because termini are ragged across
+  species. Verified on synthetic sequences that substitutions land on the right human positions and
+  that an indel leaves positions unscored rather than shifting everything downstream.
+  Score is 1 - H/ln(20), H being the Shannon entropy of the residues in that column with gaps
+  excluded. 1 means every ortholog carries the human residue.
+    Known limitation, worth knowing before anyone reads the column: the number of sequences
+  aligning at a position sets the floor of the scale there, at 1 - ln(n)/ln(20). n is per
+  position, not per gene - a gap in one ortholog drops that column - so F8 runs 5-8 and F9 runs
+  5-11 and the floor moves row to row. In practice it is mild: 84% of F8 and 86% of F9 positions
+  are at full coverage and no position sits within 0.05 of its own floor. But it does mean two
+  conservation values are not strictly comparable when they rest on different numbers of
+  sequences, and F9 reaches a lower floor than F8 overall because more species have a
+  full-length F9 on file - F8 is 2351 residues with a long, poorly conserved B domain.
+  n_seqs is written per position so this can be checked, but it is a CSV-level diagnostic only:
+  features.py reads gene, position and conservation, so n_seqs does not reach the model and
+  nothing downstream can currently condition on it. If we want it to, it has to be added as a
+  feature in TV-9.
+  
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
