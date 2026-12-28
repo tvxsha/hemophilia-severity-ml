@@ -60,7 +60,7 @@ Now
 - [x] **TV-13** · Flag bad variant notation in `clean_papers` (legacy numbering, missing `c.`/`p.` prefix, non-ASCII) · `src/validation.py` (new), `src/clean_papers.py`, `tests/test_validation.py` (new) · 2h
 Later
 - [x] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
-- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3, MA-4)* · 3h
+- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6,MA-3, MA-4)* · 3h
 - [ ] **TV-10** · One command that rebuilds everything from raw data · `src/run_all.py` (new) · *(needs TV-9)* · 3h
 
 ## Maria · Biology features
@@ -68,7 +68,7 @@ Later
 Now
 - [ ] **MA-1** · Extract Ray et al. 2024 (North India, 60 severe HA) · `data/raw/papers/Ray2024.csv` · 4h
 - [ ] **MA-2** · Extract Kulkarni et al. 2021 (Karnataka, 150 HB) · `data/raw/papers/Kulkarni2021.csv` · 6h
-- [ ] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
+- [x] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
 - [ ] **MA-4** · Grantham distance feature, with a test · `src/grantham.py` (new), `src/features.py`, `tests/test_grantham.py` (new) · 3h
 - [ ] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
 - [ ] **MA-8** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h

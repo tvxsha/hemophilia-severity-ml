@@ -32,8 +32,21 @@ AMINO_ACIDS = list(HYDRO)
 # TODO (task T4.1): fill from UniProt (P00451 for FVIII, P00740 for FIX), "Family & Domains".
 # Format: (domain_name, start, end) in precursor numbering (same as HGVS p.).
 DOMAINS = {
-    "F8": [],
-    "F9": [],
+        "F8": [
+        ("A1", 20, 348),
+        ("A2", 399, 730),
+        ("B", 760, 1667),
+        ("A3", 1713, 2040),
+        ("C1", 2040, 2188),
+        ("C2", 2193, 2345),
+    ],
+    "F9": [
+        ("Gla", 47, 92),
+        ("EGF1", 93, 129),
+        ("EGF2", 130, 171),
+        ("activation_peptide", 192, 226),
+        ("peptidase_S1", 227, 459),
+    ],
 }
 DOMAIN_NAMES = sorted({d for doms in DOMAINS.values() for d, _, _ in doms})
 
