@@ -22,7 +22,7 @@ Hemophilia severity ML · Team: Niveditha, Rakshita, Tvisha, Maria, Peehu · Gui
 
 Now
 - [x] **NI-1** · Download CDC CHAMP + CHBMP, fill `COLUMN_MAP`, build `dataset_A.csv`, upload it to Drive · `src/clean_cdc.py` · 9h
-- [ ] **NI-2** · Extract Atik et al. 2020 (Turkey, 270 HA) · `data/raw/papers/Atik2020.csv` · 6h
+- [x] **NI-2** · Extract Atik et al. 2020 (Turkey, 270 HA) · `data/raw/papers/Atik2020.csv` · 6h
 - [x] **NI-3** · Add the variant-type rule baseline (null variants → severe) · `src/models.py` · 3h
 - [x] **NI-4** · Hyperparameter tuning with nested grouped CV, as its own script `python -m src.tune` · `src/tune.py` (new) · 5h
 - [x] **NI-7** · Use CDC's own `Variant Type` column for Dataset A instead of inferring; match case-insensitively, split inversions out via `Mechanism` · `src/clean_cdc.py` · 3h
@@ -38,7 +38,7 @@ Now
 - [ ] **RA-2** · Extract CDC US hemophilia B cohort (229 patients) · `data/raw/papers/CDC_HB_US.csv` · 5h
 - [ ] **RA-3** · Add dedup (same gene + hgvs_c + country) to Dataset B, with a test · `src/clean_papers.py`, `tests/test_dedup.py` (new) · 3h
 - [ ] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
-- [ ] **RA-5** · Extract Zahari et al. 2018 (Malaysia, F8 + F9, ~57 patients) — EAHAD holds no patient country, so Southeast Asia comes from a published cohort instead · `data/raw/papers/Zahari2018.csv` · 6h
+- [x] **RA-5** · Extract Zahari et al. 2018 (Malaysia, F8 + F9, ~57 patients) — EAHAD holds no patient country, so Southeast Asia comes from a published cohort instead · `data/raw/papers/Zahari2018.csv` · 6h
 - [ ] **RA-8** · Write a TabPFN wrapper `make_tabpfn()` that returns a scikit-learn-compatible classifier, with a test that is skipped if `tabpfn` is not installed · `src/tabpfn_model.py` (new), `tests/test_tabpfn.py` (new) · 5h
 
 Later
@@ -70,12 +70,11 @@ Now
 - [x] **MA-2** · Extract Kulkarni et al. 2021 (Karnataka, 150 HB) · `data/raw/papers/Kulkarni2021.csv` · 6h
 - [x] **MA-3** · Fill FVIII and FIX domain boundaries from UniProt P00451 / P00740 · `src/features.py` (`DOMAINS`) · 3h
 - [x] **MA-4** · Grantham distance feature, with a test · `src/grantham.py` (new), `src/features.py`, `tests/test_grantham.py` (new) · 3h
-- [ ] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
+- [x] **MA-5** · Per-residue conservation for FVIII and FIX; write the method in decisions · `data/reference/conservation_f8_f9.csv` · 7h
 - [ ] **MA-8** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
 - [ ] **MA-6** · Check 100 random Dataset A variants with VariantValidator; convert flagged old numbering · *(needs NI-1)* · 4h
-
 ## Peehu · Analysis and evaluation
 
 Now
@@ -88,7 +87,7 @@ Now
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs NI-1, RA-6)* · 3h
-- [ ] **PE-8** · Run leave-one-region-out on real Dataset B; regenerate plots and SHAP · *(needs TV-9, RA-7)* · 4h
+- [ ] **PE-8** · Run leave-one-region-out on real Dataset B; regenerate plots and SHA9d1a7b48cdfadcbce197P · *(needs TV-9, RA-7)* · 4h
 
 ## Hand-offs
 
