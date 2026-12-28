@@ -6,6 +6,8 @@ Each person writes only under their own heading. Add the date to each decision.
 
 - RA-1 · 2026-12-26 · EAHAD CFVDB will not be used for Dataset B extraction. Its October 2024 usage policy permits browsing and citation, but copying, downloading, storing, publishing or redistributing database contents requires prior written permission from the CFVDB Steering Group. Since we are not obtaining this permission, its patient-level records cannot be included in our research dataset. Additionally, the case details inspected did not provide a reliable patient-level country field. Country mentioned in an associated publication may describe the study cohort as a whole and cannot automatically be assigned to individual patients. This would introduce uncertainty into the geographic labels required for our leave-one-region-out evaluation. Instead, we will extract patient-level data from other eligible published cohorts whose data can be used in accordance with their publication terms.
 
+- RA-5 · 2026-12-28 · Zahari et al. 2018 extracted into Zahari2018.csv (50 patients: 37 F8, 13 F9) from Table 2 (F8) and Table 4 (F9). HA8, HA44 and HA50 share c.5998-1G>A and are three separate records (-048 to -050); cDNA kept as printed, hgvs_p blank, NOT validated (earlier VariantValidator check gave a reference mismatch). variant_type uses "splice" (the value in config.VARIANT_TYPES) because clean_papers silently overrides anything else; this keeps -026 (c.1443G>A, p.L481L, which the paper calls a splice-site mutation) as splice instead of the parser's "synonymous". Not extracted, listed in data/raw/paper_mappings/Zahari2018_unresolved.csv: 47 inversion patients (44 inv22, 3 inv1; counts only, no patient IDs), HA45 (two variants), HB7/HB14 (severity Moderate/Severe, TV-12), and 11 patients with Ins/Del notation needing HGVS conversion. Also excluded: 4 patients with no mutation found (HA4, HA15, HA60, HA64). Patient mapping lives in data/raw/paper_mappings/ because clean_papers reads every CSV in data/raw/papers/.
+
 - RA-7 · Leave-one-region-out test regions and merges:
 
 ## Maria
@@ -26,15 +28,19 @@ Each person writes only under their own heading. Add the date to each decision.
   that an indel leaves positions unscored rather than shifting everything downstream.
   Score is 1 - H/ln(20), H being the Shannon entropy of the residues in that column with gaps
   excluded. 1 means every ortholog carries the human residue.
-  Known limitation, worth knowing before anyone reads the column: the number of sequences sets the
-  floor of the scale at 1 - ln(n)/ln(20). F9 aligned 11 sequences (floor 0.20) but F8 only 8
-  (floor 0.31), because fewer species have a full-length F8 on file - it is 2351 residues and the
-  B domain is long and poorly conserved. Observed minimums follow: F8 0.42, F9 0.38, though the
-  means are close at 0.85 and 0.82. So an F8 score and an F9 score are not strictly comparable.
-  n_seqs is written per row so this is visible in the data rather than hidden. Models see is_F8
-  alongside conservation and can condition on it; anyone comparing the column across genes by hand
-  should check n_seqs first.
-
+    Known limitation, worth knowing before anyone reads the column: the number of sequences
+  aligning at a position sets the floor of the scale there, at 1 - ln(n)/ln(20). n is per
+  position, not per gene - a gap in one ortholog drops that column - so F8 runs 5-8 and F9 runs
+  5-11 and the floor moves row to row. In practice it is mild: 84% of F8 and 86% of F9 positions
+  are at full coverage and no position sits within 0.05 of its own floor. But it does mean two
+  conservation values are not strictly comparable when they rest on different numbers of
+  sequences, and F9 reaches a lower floor than F8 overall because more species have a
+  full-length F9 on file - F8 is 2351 residues with a long, poorly conserved B domain.
+  n_seqs is written per position so this can be checked, but it is a CSV-level diagnostic only:
+  features.py reads gene, position and conservation, so n_seqs does not reach the model and
+  nothing downstream can currently condition on it. If we want it to, it has to be added as a
+  feature in TV-9.
+  
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.

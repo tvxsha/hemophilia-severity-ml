@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import DATA_PROCESSED, DATA_REF, PROTEIN_LENGTH, UNIPROT_ID, VARIANT_TYPES
+from src.grantham import grantham_distance
 from src.utils import parse_protein_change
 
 META_COLS = ["record_id", "gene", "hgvs_c", "severity", "region", "source"]
@@ -81,7 +82,7 @@ def basic_features(df):
     out["delta_volume"] = alt.map(VOLUME) - ref.map(VOLUME)
     out["delta_charge"] = alt.map(lambda a: CHARGE.get(a, 0)) - ref.map(lambda a: CHARGE.get(a, 0))
     out.loc[ref.isna() | alt.isna() | (alt == "*"), ["delta_hydro", "delta_volume", "delta_charge"]] = np.nan
-    # TODO (task T4.2): add grantham_distance here.
+    out["grantham_distance"] = [grantham_distance(r, a) for r, a in zip(ref, alt)]
     return out, pos, ref, alt
 
 

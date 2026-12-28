@@ -16,12 +16,17 @@ acids seen at that position (gaps excluded). It runs from 0 (every ortholog
 differs) to 1 (every ortholog has the same residue as human). Positions where
 fewer than MIN_SEQS orthologs align are left blank rather than guessed.
 
-The number of sequences sets the floor of that scale: with n sequences the
-lowest reachable score is 1 - ln(n)/ln(20). So the two genes must be built
-from a similar number of orthologs or their columns are not comparable, and
-n_seqs is written out per row so this can be checked. Swiss-Prot alone gives
-F8 only four species, so unreviewed (TrEMBL) entries are accepted as a
-fallback, filtered on length to keep out fragments and mispredictions.
+The number of sequences sets the floor of that scale: where n sequences
+align at a position, the lowest reachable score there is 1 - ln(n)/ln(20).
+n is per position, not per gene - a gap in one ortholog drops that column
+to a smaller n - so the floor moves from row to row, and n_seqs records it
+for each position. Positions built from different n are not strictly
+comparable, which is why the ortholog set is kept as wide as possible:
+Swiss-Prot alone gives F8 only four species, so unreviewed (TrEMBL)
+entries are accepted as a fallback, filtered on length to keep out
+fragments and mispredictions. n_seqs is a diagnostic in the CSV only -
+features.py reads gene, position and conservation, so it does not reach
+the model.
 
 Pairwise-to-reference alignment is used instead of a full multiple alignment
 so the script needs no external aligner, and because we only ever need scores
