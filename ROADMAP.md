@@ -84,7 +84,7 @@ Now
 - [x] **PE-3** · Keep the country → region map up to date (others ask you to add countries) · `data/reference/region_map.csv` · 1h
 - [x] **PE-4** · EDA notebooks on dummy data: class counts per gene and region, variant-type mix · `notebooks/01_eda_A.ipynb`, `02_eda_B.ipynb` (new) · 5h
 - [x] **PE-5** · SHAP summary plot for Random Forest and XGBoost · `src/explain.py` (new) · 3h
-- [ ] **PE-6** · Per-region macro-F1 chart with CIs + basic-vs-full chart · `src/plots.py` (new) · 3h
+- [x] **PE-6** · Per-region macro-F1 chart with CIs + basic-vs-full chart · `src/plots.py` (new) · 3h
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs NI-1, RA-6)* · 3h
