@@ -29,15 +29,18 @@ VOLUME = {"A": 88.6, "R": 173.4, "N": 114.1, "D": 111.1, "C": 108.5, "Q": 143.8,
 CHARGE = {"D": -1, "E": -1, "K": 1, "R": 1}
 AMINO_ACIDS = list(HYDRO)
 
-# TODO (task T4.1): fill from UniProt (P00451 for FVIII, P00740 for FIX), "Family & Domains".
 # Format: (domain_name, start, end) in precursor numbering (same as HGVS p.).
+# UniProt lists A3 as 1713-2040 and C1 as 2040-2188, so residue 2040 appears
+# in both (NCBI CDD puts C1 at 2039-2188, overlapping further). We assign 2040
+# to A3 and start C1 at 2041 so every residue has exactly one domain and
+# domain_of does not depend on list order.
 DOMAINS = {
-        "F8": [
+    "F8": [
         ("A1", 20, 348),
         ("A2", 399, 730),
         ("B", 760, 1667),
         ("A3", 1713, 2040),
-        ("C1", 2040, 2188),
+        ("C1", 2041, 2188),
         ("C2", 2193, 2345),
     ],
     "F9": [

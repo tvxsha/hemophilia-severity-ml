@@ -60,7 +60,7 @@ Now
 - [x] **TV-13** · Flag bad variant notation in `clean_papers` (legacy numbering, missing `c.`/`p.` prefix, non-ASCII) · `src/validation.py` (new), `src/clean_papers.py`, `tests/test_validation.py` (new) · 2h
 Later
 - [x] **TV-8** · Check AlphaMissense matches ≥ 90% of missense rows in Dataset A · *(needs NI-1)* · 3h
-- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6,MA-3, MA-4)* · 3h
+- [ ] **TV-9** · Build real `features_basic_*` and `features_full_*` for A and B, upload to Drive · *(needs NI-1, RA-6, MA-3, MA-4)* · 3h
 - [ ] **TV-10** · One command that rebuilds everything from raw data · `src/run_all.py` (new) · *(needs TV-9)* · 3h
 
 ## Maria · Biology features
