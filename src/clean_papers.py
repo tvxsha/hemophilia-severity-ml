@@ -16,22 +16,22 @@ from src.utils import (infer_variant_type, normalise_severity, parse_factor_leve
 
 from src.validation import bad_hgvs_c, bad_hgvs_p, has_non_ascii
 
-def cross_paper_duplicate_masks(df):
-    """Return masks for cross-paper duplicate keys and severity conflicts.
 
-    The RA-3 key is gene + hgvs_c + country. Repeated patients within one
-    paper are preserved. Missing key components are not grouped.
+def cross_paper_variant_overlap_mask(df):
+    """Identify variants reported by multiple papers for manual review.
+
+    This is a report-only check. A shared variant does not establish
+    that records describe the same patient.
     """
     required = {"gene", "hgvs_c", "country"}
     if not required.issubset(df.columns):
         raise ValueError(f"DataFrame must contain {sorted(required)}")
 
-    paper_col = "file" if "file" in df.columns else "source"
+    paper_col = "source" if "source" in df.columns else "file"
     if paper_col not in df.columns:
         raise ValueError("DataFrame must contain a 'file' or 'source' column")
 
-    duplicate = pd.Series(False, index=df.index)
-    conflict = pd.Series(False, index=df.index)
+    overlap = pd.Series(False, index=df.index)
 
     keys = df[["gene", "hgvs_c", "country"]].copy()
     keys["gene"] = keys["gene"].astype("string").str.strip().str.upper()
@@ -42,34 +42,25 @@ def cross_paper_duplicate_masks(df):
     work = df.loc[valid].copy()
 
     if work.empty:
-        return duplicate, conflict
+        return overlap
 
     work["_gene_key"] = keys.loc[valid, "gene"]
     work["_hgvs_key"] = keys.loc[valid, "hgvs_c"]
     work["_country_key"] = keys.loc[valid, "country"]
     work["_paper_key"] = work[paper_col].astype("string").str.strip()
-    work = work[work["_paper_key"].notna() & work["_paper_key"].ne("")]
+
+    work = work[
+        work["_paper_key"].notna() & work["_paper_key"].ne("")
+    ]
 
     group_cols = ["_gene_key", "_hgvs_key", "_country_key"]
 
     for _, group in work.groupby(group_cols, sort=False, dropna=False):
-        if group["_paper_key"].nunique(dropna=True) < 2:
-            continue
+        if group["_paper_key"].nunique() >= 2:
+            overlap.loc[group.index] = True
 
-        severities = (
-            group["severity"].astype("string").str.strip().str.casefold().dropna().unique()
-            if "severity" in group.columns else []
-        )
+    return overlap
 
-        if len(severities) > 1:
-            conflict.loc[group.index] = True
-        else:
-            first_paper = group["_paper_key"].iloc[0]
-            duplicate.loc[
-                group.index[group["_paper_key"] != first_paper]
-            ] = True
-
-    return duplicate, conflict
 
 def load_papers():
     files = sorted(DATA_PAPERS.glob("*.csv"))
@@ -107,7 +98,7 @@ def build():
     # Region: keep what was written, else map from the country.
     df["region"] = df["region"].where(df["region"].isin(REGIONS),
                                       df["country"].str.strip().str.lower().map(country_to_region))
-    duplicate_mask, severity_conflict_mask = cross_paper_duplicate_masks(df)
+    overlap_mask = cross_paper_variant_overlap_mask(df)
 
     problems = []
     checks = {
@@ -117,8 +108,6 @@ def build():
         "no variant (hgvs_c empty and not inversion/large deletion)":
             df["hgvs_c"].isna() & ~df["variant_type"].isin(["inversion", "large_deletion"]),
         "duplicate record_id": df["record_id"].duplicated(keep=False),
-        "cross-paper duplicate (same gene + hgvs_c + country)": duplicate_mask,
-        "cross-paper variant has conflicting severity labels": severity_conflict_mask,
         "hgvs_c is not HGVS cDNA (must start with 'c.') - see docs/extraction_guide.md":
             bad_hgvs_c(df["hgvs_c"], df["variant_type"]),
         "hgvs_p is missing the 'p.' prefix - see docs/extraction_guide.md":
@@ -134,6 +123,11 @@ def build():
     ok = df.drop(index=problems.index.unique())
     ok[MASTER_COLUMNS].to_csv(DATA_PROCESSED / "dataset_B.csv", index=False)
     problems[["file", "record_id", "problem"]].to_csv(DATA_PROCESSED / "dataset_B_problems.csv", index=False)
+
+    overlap_candidates = df.loc[overlap_mask].copy()
+    overlap_candidates.to_csv(
+        DATA_PROCESSED / "dataset_B_overlap_candidates.csv", index=False
+    )
 
     print(f"records: {len(df)} | clean: {len(ok)} | with problems: {problems.index.nunique()}")
     if len(problems):
