@@ -1,0 +1,8 @@
+record_id,gene,hgvs_c,hgvs_p,variant_type,factor_level_pct,severity,country,region,source,reference
+Abdi2014-001,F8,inv1,,inversion,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-002,F8,c.322A>T,p.Lys108*,,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-003,F8,c.5953C>T,p.Arg1985*,,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-004,F8,c.5219+1G>T,,,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-005,F8,c.2189G>A,p.Cys730Tyr,,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-006,F8,c.200A>C,p.Lys67Thr,,<1,Severe,Algeria,,Abdi2014,10.1177/1076029613513321
+Abdi2014-007,F8,c.6545G>A,p.Arg2182His,,2,Moderate,Algeria,,Abdi2014,10.1177/1076029613513321
