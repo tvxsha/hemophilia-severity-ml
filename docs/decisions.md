@@ -32,7 +32,6 @@ Each person writes only under their own heading. Add the date to each decision.
   c.198A>T a frequency of 12 against Table 3's 11 patients, and c.*1110A>G 3 against 4. Both tables
   still total 90, so the errors cancel. Table 3 was followed throughout, as the only source of
   patient-level values.
-- MA-5 · Conservation method:
 - MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
   src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
   Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
