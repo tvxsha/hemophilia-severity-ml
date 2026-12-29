@@ -92,6 +92,37 @@ Each person writes only under their own heading. Add the date to each decision.
   interpret() against recorded response shapes - accepted, warning-only, empty, HTTP error,
   timeout - so the tests do not call the live API.
   
+- MA-8 · 2026-12-29 · Nair et al. 2014 extraction: 61 rows for 60 patients, three corrections,
+  and two rows dropped.
+  The paper enrolled 71 patients and identified mutations in 62. Two of those 62 are dropped
+  below, leaving 60. The row count is 61 rather than 60 because patient 104 carries two mutations
+  (c.6951C>G and c.2087C>T) and gets a row each. The template cannot express two variants in one
+  row, and dropping one would lose a novel variant. It does mean that patient's severity is
+  counted twice, which is fine for variant-level work but matters for anything per-patient.
+  Severity: 20 mild, 22 moderate, 19 severe - the point of this cohort, since it gives South Asia
+  all three classes. It is also the only source so far with a per-patient FVIII:C%.
+  The HGVS column was used, not the HABD column beside it. HABD is mature numbering (-19 for F8).
+  Three pairs failed a codon check and were corrected:
+  c.5122G>A with p.Arg1708Cys - the position is right but no Arg codon starts with G. Arg to Cys
+  at codon position 1 is CGT->TGT, so the cDNA is c.5122C>T. This is the known R1689C/R1708C
+  thrombin-site variant, reported as c.5122C>T elsewhere.
+  c.5398C>T with p.Arg1781Cys and c.5399G>A with p.Arg1781His - codon 1781 is nt 5341-5343, not
+  5398. Codon 1800 is nt 5398-5400, and CGT->TGT and CGT->CAT give Cys and His at positions 1 and
+  2. So the cDNA is right and the protein needed +19: recorded as p.Arg1800Cys and p.Arg1800His.
+  Worth recording how this got through a first check: both values satisfy HABD + 19, which is the
+  test used initially. The paper's mature numbering was already wrong, so converting it correctly
+  produced a wrong precursor value that looked internally consistent. Checking the cDNA position
+  against the codon catches it; checking the +19 conversion does not.
+  Two rows were dropped rather than repaired: patient 38 (c.6245G>C with p.Ile2080Asn) and
+  patient 108 (c.6296T>A with p.Ser2082Thr), both mild. The four values cannot be paired
+  consistently. c.6245G>C is position 2 of codon 2082 and AGT->ACT is Ser to Thr, so it belongs
+  with p.Ser2082Thr; p.Ile2080Asn would need c.6239T>A; c.6296T>A falls in codon 2099 entirely.
+  Repairing by shifting would mean writing c.6239T>A, which appears nowhere in the paper, and
+  deleting c.6296T>A, which is printed in it. Keeping them would put two records into the model
+  whose protein position drives domain, conservation, rel_position and Grantham off a wrong
+  number. Same policy as TV-12's discordant severity and the Zahari Moderate/Severe rows: 2 of
+  488 is a cheap price for not carrying values we cannot trust.
+
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
