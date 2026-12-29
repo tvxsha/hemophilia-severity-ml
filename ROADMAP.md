@@ -74,7 +74,8 @@ Now
 - [x] **MA-8** · Extract Nair et al. 2014 (Mumbai, 62 HA, per-patient FVIII:C% and severity) — South Asia is on track to be all-severe, and a single-class region gets skipped by RA-7 entirely · `data/raw/papers/Nair2014.csv` · 4h
 
 Later
-- [ ] **MA-6** · Check 100 random Dataset A variants with VariantValidator; convert flagged old numbering · *(needs NI-1)* · 4h
+- [x] **MA-6** · Check 100 random Dataset A variants with VariantValidator; convert flagged old numbering · *(needs NI-1)* · 4h
+
 ## Peehu · Analysis and evaluation
 
 Now

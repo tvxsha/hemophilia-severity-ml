@@ -32,7 +32,6 @@ Each person writes only under their own heading. Add the date to each decision.
   c.198A>T a frequency of 12 against Table 3's 11 patients, and c.*1110A>G 3 against 4. Both tables
   still total 90, so the errors cancel. Table 3 was followed throughout, as the only source of
   patient-level values.
-- MA-5 · Conservation method:
 - MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
   src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
   Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
@@ -60,14 +59,48 @@ Each person writes only under their own heading. Add the date to each decision.
   features.py reads gene, position and conservation, so n_seqs does not reach the model and
   nothing downstream can currently condition on it. If we want it to, it has to be added as a
   feature in TV-9.
-  - MA-8 · 2026-12-29 · Nair et al. 2014 extraction: 63 rows for 62 patients, and three corrections.
-  The roadmap says 62 and the file has 63 because patient 104 carries two mutations
-  (c.6951C>G and c.2087C>T) and gets a row each. Dropping one loses a novel variant and the
-  template cannot express two variants in a row, but it does mean one patient's severity is
-  counted twice. The paper enrolled 71 patients; mutations were identified in 62, and the 9
-  without are not in the CSV.
-  Severity: 22 mild, 22 moderate, 19 severe - the point of this cohort, since it gives South Asia
-  all three classes. This is also the only source so far with a per-patient FVIII:C%.
+
+- MA-6 · 2026-12-29 · VariantValidator check on Dataset A: 100 random variants, what was actually
+  compared, and two real disagreements.
+  Result: 97 accepted, 3 rejected, 0 not checked. The 3 rejections are expected rather than
+  errors: they are CHAMP's exon-deletion convention, for example c.253-?_1086+?del, which
+  VariantValidator will not parse because the breakpoints are unknown. They are listed in
+  docs/variantvalidator_check_A.csv with the warning text returned.
+  The protein comparison ran on 66 of the 100, and all 66 agreed. 66 is the number to quote, not
+  100 - "no protein mismatches" stated over the full sample would be false.
+  The other 34 were never compared, because protein_agrees() returns None whenever
+  parse_protein_change cannot read either side. A hand check of those 34 during review (Tvisha)
+  breaks down as: 19 notation-only, the same variant written two ways (fs*32 against fsTer32);
+  9 splice variants with no protein description on either side; 1 large deletion VariantValidator
+  will not predict a protein change for; and 2 real disagreements that the None return hid.
+  The two:
+  A02933, c.6672_6674del, ours p.(Ser2225*), VariantValidator p.(Ser2225del). VariantValidator is
+  right. A 3 bp in-frame deletion removes one residue and cannot create a stop codon, so this row
+  is a CHAMP typing error - recorded as nonsense when it is an inframe_indel. That matters beyond
+  the protein column, because variant_type is a model feature.
+  A00024, c.25_27del, ours p.(Phe9del), VariantValidator p.(Phe10del). VariantValidator is right
+  again, by the HGVS 3' rule. F8's signal peptide is MQIELSTCFFLCLLRFCFS, so residues 9 and 10 are
+  both Phe, and a deletion inside a repeat is reported at the 3'-most position.
+  Neither is fixed in this PR: both rows come from the CHAMP source data, which is not a file this
+  task owns. Raised so the typing fix lands in one place rather than being patched here.
+  On the tool itself: protein_agrees() returns None rather than False when the spellings cannot be
+  compared, so notation differences do not inflate the mismatch count - though as above, that also
+  means genuine differences can hide among them, which is why the 34 needed a hand check. The
+  output goes to docs/ and not data/processed/, because data/processed/*.csv is gitignored and a
+  run written there would never appear in a PR. PAUSE = 1.0 second between requests, since
+  VariantValidator is a free public API with no key. tests/test_variantvalidator.py pins
+  interpret() against recorded response shapes - accepted, warning-only, empty, HTTP error,
+  timeout - so the tests do not call the live API.
+  
+- MA-8 · 2026-12-29 · Nair et al. 2014 extraction: 61 rows for 60 patients, three corrections,
+  and two rows dropped.
+  The paper enrolled 71 patients and identified mutations in 62. Two of those 62 are dropped
+  below, leaving 60. The row count is 61 rather than 60 because patient 104 carries two mutations
+  (c.6951C>G and c.2087C>T) and gets a row each. The template cannot express two variants in one
+  row, and dropping one would lose a novel variant. It does mean that patient's severity is
+  counted twice, which is fine for variant-level work but matters for anything per-patient.
+  Severity: 20 mild, 22 moderate, 19 severe - the point of this cohort, since it gives South Asia
+  all three classes. It is also the only source so far with a per-patient FVIII:C%.
   The HGVS column was used, not the HABD column beside it. HABD is mature numbering (-19 for F8).
   Three pairs failed a codon check and were corrected:
   c.5122G>A with p.Arg1708Cys - the position is right but no Arg codon starts with G. Arg to Cys
@@ -80,13 +113,16 @@ Each person writes only under their own heading. Add the date to each decision.
   test used initially. The paper's mature numbering was already wrong, so converting it correctly
   produced a wrong precursor value that looked internally consistent. Checking the cDNA position
   against the codon catches it; checking the +19 conversion does not.
-  Two rows are still unresolved and are left as printed: patient 38 has c.6245G>C with
-  p.Ile2080Asn and patient 108 has c.6296T>A with p.Ser2082Thr, and the four values cannot be
-  paired consistently. c.6245G>C is position 2 of codon 2082 and AGT->ACT is Ser to Thr, so it
-  belongs with p.Ser2082Thr; p.Ile2080Asn needs c.6239T>A; c.6296T>A is in codon 2099 entirely.
+  Two rows were dropped rather than repaired: patient 38 (c.6245G>C with p.Ile2080Asn) and
+  patient 108 (c.6296T>A with p.Ser2082Thr), both mild. The four values cannot be paired
+  consistently. c.6245G>C is position 2 of codon 2082 and AGT->ACT is Ser to Thr, so it belongs
+  with p.Ser2082Thr; p.Ile2080Asn would need c.6239T>A; c.6296T>A falls in codon 2099 entirely.
   Repairing by shifting would mean writing c.6239T>A, which appears nowhere in the paper, and
-  deleting c.6296T>A, which is printed. Pending a decision to drop both rows or make that repair.
-  
+  deleting c.6296T>A, which is printed in it. Keeping them would put two records into the model
+  whose protein position drives domain, conservation, rel_position and Grantham off a wrong
+  number. Same policy as TV-12's discordant severity and the Zahari Moderate/Severe rows: 2 of
+  488 is a cheap price for not carrying values we cannot trust.
+
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
