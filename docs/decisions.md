@@ -13,7 +13,58 @@ Each person writes only under their own heading. Add the date to each decision.
 ## Maria
 
 - MA-5 · Conservation method:
-
+- MA-6 · 2026-12-29 · VariantValidator check on Dataset A: what it found, and what it could not
+  check. Ran src/check_variantvalidator.py over 100 variants sampled from dataset_A.csv with
+  RANDOM_STATE, every row written to docs/variantvalidator_check_A.csv. Only 1 of the 4808 rows
+  lacks a c. description, so the sample is drawn from essentially the whole dataset.
+  Result: 97 accepted by VariantValidator against NM_000132.3 / NM_000133.4, 3 rejected, 0 lost to
+  network errors. No legacy or mature-protein numbering was found, so NI-1's CDC conversion looks
+  sound on this evidence.
+  The 3 rejections are one thing, not three: c.253-?_1086+?del, c.2114-?_6429+?del and
+  c.671-?_1009+?del. That is valid HGVS for a deletion whose breakpoints are unknown, and
+  VariantValidator's parser will not take the ? form. Nothing to convert. They are worth knowing
+  about because they carry a c. prefix, so anything assuming a c. description is machine-readable
+  will trip on them.
+  How much of the sample was actually protein-checked, since "no problems found" reads stronger
+  than it is: the protein comparison ran on 66 of the 100. All 66 agreed. The other 34 were not
+  compared at all - the 3 rejected, plus 31 that VariantValidator accepted but whose protein
+  change could not be read on one side or the other. Of those 31, only 9 had no hgvs_p (splice and
+  intronic variants, where there is no protein consequence to compare). The remaining 22 are
+  frameshifts and indels.
+  That last group is the finding. parse_protein_change in src/utils.py matches substitutions only,
+  so p.(Gln241Argfs*4) returns None even though it and VariantValidator's p.(Gln241ArgfsTer4) are
+  the same variant written with a different stop code. The parser feeds rel_position and domain_of
+  as well as Grantham and the AlphaMissense lookup. Grantham and AlphaMissense being NaN for a
+  frameshift is correct, but the position is known and currently discarded, so those rows get
+  domain "none" and a NaN rel_position for no good reason. In Dataset A that is 1166 of 4808 rows,
+  24%, and frameshift is the second largest variant type after missense. src/utils.py is TV-5's
+  file so it has not been touched here; raised on the ma-6 PR.
+  - MA-8 · 2026-12-29 · Nair et al. 2014 extraction: 63 rows for 62 patients, and three corrections.
+  The roadmap says 62 and the file has 63 because patient 104 carries two mutations
+  (c.6951C>G and c.2087C>T) and gets a row each. Dropping one loses a novel variant and the
+  template cannot express two variants in a row, but it does mean one patient's severity is
+  counted twice. The paper enrolled 71 patients; mutations were identified in 62, and the 9
+  without are not in the CSV.
+  Severity: 22 mild, 22 moderate, 19 severe - the point of this cohort, since it gives South Asia
+  all three classes. This is also the only source so far with a per-patient FVIII:C%.
+  The HGVS column was used, not the HABD column beside it. HABD is mature numbering (-19 for F8).
+  Three pairs failed a codon check and were corrected:
+  c.5122G>A with p.Arg1708Cys - the position is right but no Arg codon starts with G. Arg to Cys
+  at codon position 1 is CGT->TGT, so the cDNA is c.5122C>T. This is the known R1689C/R1708C
+  thrombin-site variant, reported as c.5122C>T elsewhere.
+  c.5398C>T with p.Arg1781Cys and c.5399G>A with p.Arg1781His - codon 1781 is nt 5341-5343, not
+  5398. Codon 1800 is nt 5398-5400, and CGT->TGT and CGT->CAT give Cys and His at positions 1 and
+  2. So the cDNA is right and the protein needed +19: recorded as p.Arg1800Cys and p.Arg1800His.
+  Worth recording how this got through a first check: both values satisfy HABD + 19, which is the
+  test used initially. The paper's mature numbering was already wrong, so converting it correctly
+  produced a wrong precursor value that looked internally consistent. Checking the cDNA position
+  against the codon catches it; checking the +19 conversion does not.
+  Two rows are still unresolved and are left as printed: patient 38 has c.6245G>C with
+  p.Ile2080Asn and patient 108 has c.6296T>A with p.Ser2082Thr, and the four values cannot be
+  paired consistently. c.6245G>C is position 2 of codon 2082 and AGT->ACT is Ser to Thr, so it
+  belongs with p.Ser2082Thr; p.Ile2080Asn needs c.6239T>A; c.6296T>A is in codon 2099 entirely.
+  Repairing by shifting would mean writing c.6239T>A, which appears nowhere in the paper, and
+  deleting c.6296T>A, which is printed. Pending a decision to drop both rows or make that repair.
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
