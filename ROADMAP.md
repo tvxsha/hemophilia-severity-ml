@@ -37,7 +37,7 @@ Now
 - [x] **RA-1** · Check if EAHAD records patient country and allows export; email the curator if not (do not scrape) · `docs/decisions.md` · 3h
 - [ ] **RA-2** · Extract CDC US hemophilia B cohort (229 patients) · `data/raw/papers/CDC_HB_US.csv` · 5h
 - [x] **RA-3** · Add dedup (same gene + hgvs_c + country) to Dataset B, with a test · `src/clean_papers.py`, `tests/test_dedup.py` (new) · 3h
-- [ ] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
+- [x] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
 - [x] **RA-5** · Extract Zahari et al. 2018 (Malaysia, F8 + F9, ~57 patients) — EAHAD holds no patient country, so Southeast Asia comes from a published cohort instead · `data/raw/papers/Zahari2018.csv` · 6h
 - [ ] **RA-8** · Write a TabPFN wrapper `make_tabpfn()` that returns a scikit-learn-compatible classifier, with a test that is skipped if `tabpfn` is not installed · `src/tabpfn_model.py` (new), `tests/test_tabpfn.py` (new) · 5h
 
