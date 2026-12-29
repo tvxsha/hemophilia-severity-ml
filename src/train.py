@@ -44,12 +44,12 @@ def fit_model(name, model, X, y, smote=False):
         if neighbors is not None:
             steps = list(model.steps)
             model = ImbPipeline(
-                steps[:1] + [
+                steps[:-1] + [
                     ("smote", SMOTE(
                         random_state=RANDOM_STATE,
                         k_neighbors=neighbors,
                     ))
-                ] + steps[1:]
+                ] + steps[-1:]
             )
             smote_applied = True
             # Avoid double-balancing when SMOTE is already balancing classes.

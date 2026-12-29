@@ -5,6 +5,7 @@ from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from src.train import fit_model, get_smote_neighbors
 
@@ -69,3 +70,23 @@ def test_variant_rule_and_majority_are_excluded_from_smote():
     fitted = fit_model("majority", model, X, y, smote=True)
 
     assert "smote" not in fitted.named_steps
+
+
+def test_fit_model_places_smote_after_scaling():
+    X = pd.DataFrame({"feature": np.arange(30, dtype=float)})
+    y = np.array([0] * 20 + [1] * 10)
+
+    model = make_pipeline(
+        SimpleImputer(strategy="median"),
+        StandardScaler(),
+        DummyClassifier(strategy="most_frequent"),
+    )
+
+    fitted = fit_model("test_model", model, X, y, smote=True)
+
+    assert list(fitted.named_steps) == [
+        "simpleimputer",
+        "standardscaler",
+        "smote",
+        "dummyclassifier",
+    ]
