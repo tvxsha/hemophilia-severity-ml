@@ -32,7 +32,6 @@ Each person writes only under their own heading. Add the date to each decision.
   c.198A>T a frequency of 12 against Table 3's 11 patients, and c.*1110A>G 3 against 4. Both tables
   still total 90, so the errors cancel. Table 3 was followed throughout, as the only source of
   patient-level values.
-- MA-5 · Conservation method:
 - MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
   src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
   Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
@@ -60,6 +59,38 @@ Each person writes only under their own heading. Add the date to each decision.
   features.py reads gene, position and conservation, so n_seqs does not reach the model and
   nothing downstream can currently condition on it. If we want it to, it has to be added as a
   feature in TV-9.
+
+- MA-6 · 2026-12-29 · VariantValidator check on Dataset A: 100 random variants, what was actually
+  compared, and two real disagreements.
+  Result: 97 accepted, 3 rejected, 0 not checked. The 3 rejections are expected rather than
+  errors: they are CHAMP's exon-deletion convention, for example c.253-?_1086+?del, which
+  VariantValidator will not parse because the breakpoints are unknown. They are listed in
+  docs/variantvalidator_check_A.csv with the warning text returned.
+  The protein comparison ran on 66 of the 100, and all 66 agreed. 66 is the number to quote, not
+  100 - "no protein mismatches" stated over the full sample would be false.
+  The other 34 were never compared, because protein_agrees() returns None whenever
+  parse_protein_change cannot read either side. A hand check of those 34 during review (Tvisha)
+  breaks down as: 19 notation-only, the same variant written two ways (fs*32 against fsTer32);
+  9 splice variants with no protein description on either side; 1 large deletion VariantValidator
+  will not predict a protein change for; and 2 real disagreements that the None return hid.
+  The two:
+  A02933, c.6672_6674del, ours p.(Ser2225*), VariantValidator p.(Ser2225del). VariantValidator is
+  right. A 3 bp in-frame deletion removes one residue and cannot create a stop codon, so this row
+  is a CHAMP typing error - recorded as nonsense when it is an inframe_indel. That matters beyond
+  the protein column, because variant_type is a model feature.
+  A00024, c.25_27del, ours p.(Phe9del), VariantValidator p.(Phe10del). VariantValidator is right
+  again, by the HGVS 3' rule. F8's signal peptide is MQIELSTCFFLCLLRFCFS, so residues 9 and 10 are
+  both Phe, and a deletion inside a repeat is reported at the 3'-most position.
+  Neither is fixed in this PR: both rows come from the CHAMP source data, which is not a file this
+  task owns. Raised so the typing fix lands in one place rather than being patched here.
+  On the tool itself: protein_agrees() returns None rather than False when the spellings cannot be
+  compared, so notation differences do not inflate the mismatch count - though as above, that also
+  means genuine differences can hide among them, which is why the 34 needed a hand check. The
+  output goes to docs/ and not data/processed/, because data/processed/*.csv is gitignored and a
+  run written there would never appear in a PR. PAUSE = 1.0 second between requests, since
+  VariantValidator is a free public API with no key. tests/test_variantvalidator.py pins
+  interpret() against recorded response shapes - accepted, warning-only, empty, HTTP error,
+  timeout - so the tests do not call the live API.
   
 ## Peehu
 
