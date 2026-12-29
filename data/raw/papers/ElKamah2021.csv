@@ -1,0 +1,12 @@
+record_id,gene,hgvs_c,hgvs_p,variant_type,factor_level_pct,severity,country,region,source,reference
+ElKamah2021-001,F9,c.676C>G,p.Arg226Gly,,,Moderate,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-002,F9,c.676C>G,p.Arg226Gly,,,Moderate,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-003,F9,c.1305T>G,p.Cys435Trp,,,Mild,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-004,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-005,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-006,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-007,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-008,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-009,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-010,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
+ElKamah2021-011,F9,c.880C>T,p.Arg294*,,,Severe,Egypt,,ElKamah2021,10.1186/s43141-021-00165-8
