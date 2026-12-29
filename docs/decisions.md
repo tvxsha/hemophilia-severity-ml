@@ -14,6 +14,26 @@ Each person writes only under their own heading. Add the date to each decision.
 
 - MA-5 · Conservation method:
 
+- MA-6 · 2026-12-29 · VariantValidator check on Dataset A: 100 random variants, and what the
+  numbers mean.
+  Result: 97 accepted, 3 rejected, 0 not checked. The 3 rejections are in
+  docs/variantvalidator_check_A.csv with the warning text VariantValidator returned.
+  The protein comparison ran on 66 of the 100, and all 66 agreed. The other 34 are rows where
+  one side has no protein description to compare - either our file does not carry a p. value for
+  that variant, or VariantValidator's reply does not. So "all agreed" covers two thirds of the
+  sample, not all of it, and the headline number to quote is 66, not 100.
+  protein_agrees() returns None, not False, when the two spellings cannot be compared. Frameshifts
+  are the reason: p.(Gln241Argfs*4) and p.(Gln241ArgfsTer4) are the same variant written two ways,
+  and a plain string comparison would call that a disagreement. Returning None keeps those rows
+  out of the agreement count instead of inflating the mismatches.
+  The output goes to docs/ and not data/processed/, because data/processed/*.csv is gitignored,
+  so a run written there would never appear in a PR and could not be reviewed.
+  PAUSE = 1.0 second between requests. VariantValidator is a free public API with no key, so the
+  run takes about two minutes rather than hammering it.
+  tests/test_variantvalidator.py pins interpret() against recorded response shapes - accepted,
+  warning-only, empty, HTTP error, timeout - so the parsing stays correct without calling the live
+  API during tests.
+
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
