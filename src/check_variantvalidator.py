@@ -11,8 +11,12 @@ Two things are checked for each sampled variant:
    This is the one that catches mature-protein numbering, which validates
    cleanly as cDNA and is still wrong: F9 mature + 46 = precursor, F8 + 19.
 
-Every sampled row is written to data/processed/variantvalidator_check_<name>.csv
-with its verdict, so disagreements can be handed back with evidence.
+Every sampled row is written to docs/variantvalidator_check_<name>.csv with its
+verdict, so disagreements can be handed back with evidence. It goes in docs/
+rather than data/processed/ because it is an audit record rather than a
+regenerable pipeline output: it depends on a live external service and on the
+state of Dataset A at the time of the run, so re-running it later would not
+reproduce the same file.
 """
 import argparse
 import json
@@ -23,9 +27,10 @@ import urllib.request
 
 import pandas as pd
 
-from src.config import DATA_PROCESSED, RANDOM_STATE
+from src.config import DATA_PROCESSED, ROOT, RANDOM_STATE
 from src.utils import parse_protein_change
 
+DOCS = ROOT / "docs"
 API = "https://rest.variantvalidator.org/VariantValidator/variantvalidator"
 BUILD = "GRCh38"
 # The transcripts the extraction guide tells everyone to validate against.
@@ -143,7 +148,7 @@ def main(input_path, n, name):
     if rejected.empty and mismatched.empty:
         print("\nno problems found in this sample.")
 
-    path = DATA_PROCESSED / f"variantvalidator_check_{name}.csv"
+    path = DOCS / f"variantvalidator_check_{name}.csv"
     out.to_csv(path, index=False)
     print(f"\nwritten to {path}")
 
