@@ -11,34 +11,55 @@ Each person writes only under their own heading. Add the date to each decision.
 - RA-7 · Leave-one-region-out test regions and merges:
 
 ## Maria
-
+- MA-2 · 2026-12-28 · Kulkarni et al. 2021 extraction: where the other 60 patients went, and two
+  notation corrections. The paper studies 150 HB patients but reports an F9 mutation in only 90 of
+  them (60%); the remaining 60 had no mutation identified, so per the extraction guide they are not
+  in the CSV. The 90 split 15 mild / 26 moderate / 49 severe, which matches the paper's own
+  statement that 15, 26 and 49 patients per severity group carried mutations - a useful check,
+  since the rows were not built from that sentence.
+  There is no per-patient table in this paper. Table 3 gives, for each mutation, the m/M/S counts
+  and each patient's individual FIX concentration, so one listed concentration becomes one row.
+  Two pairs in Table 2 contradict the genetic code and were corrected rather than transcribed:
+  c.304C>T with p.Cys102Arg has reference and alternate swapped - c.304 is position 1 of codon 102
+  and no Cys codon starts with C, while CGT->TGT is Arg->Cys. Recorded as p.Arg102Cys. 2 patients.
+  c.314A>G with p.Gly143Arg cannot both be right, since c.314 is in codon 105. The genomic column
+  decides it: within an exon the genomic and cDNA positions must move together, and they do exactly
+  for exons 2, 6 and 8, but exon 5 gives +42 genomic against +156 cDNA. c.470G>A / p.Cys157Tyr is
+  self-consistent, so its exon-5 partner should be near c.428, which falls inside codon 143. So the
+  protein position is right and the cDNA was wrong. Recorded as c.427G>A, which gives GGA->AGA =
+  Gly143Arg. 4 patients. This is an inference, not something the paper states.
+  Two further inconsistencies were left alone because they do not affect any row: Table 2 gives
+  c.198A>T a frequency of 12 against Table 3's 11 patients, and c.*1110A>G 3 against 4. Both tables
+  still total 90, so the errors cancel. Table 3 was followed throughout, as the only source of
+  patient-level values.
 - MA-5 · Conservation method:
-- MA-6 · 2026-12-29 · VariantValidator check on Dataset A: what it found, and what it could not
-  check. Ran src/check_variantvalidator.py over 100 variants sampled from dataset_A.csv with
-  RANDOM_STATE, every row written to docs/variantvalidator_check_A.csv. Only 1 of the 4808 rows
-  lacks a c. description, so the sample is drawn from essentially the whole dataset.
-  Result: 97 accepted by VariantValidator against NM_000132.3 / NM_000133.4, 3 rejected, 0 lost to
-  network errors. No legacy or mature-protein numbering was found, so NI-1's CDC conversion looks
-  sound on this evidence.
-  The 3 rejections are one thing, not three: c.253-?_1086+?del, c.2114-?_6429+?del and
-  c.671-?_1009+?del. That is valid HGVS for a deletion whose breakpoints are unknown, and
-  VariantValidator's parser will not take the ? form. Nothing to convert. They are worth knowing
-  about because they carry a c. prefix, so anything assuming a c. description is machine-readable
-  will trip on them.
-  How much of the sample was actually protein-checked, since "no problems found" reads stronger
-  than it is: the protein comparison ran on 66 of the 100. All 66 agreed. The other 34 were not
-  compared at all - the 3 rejected, plus 31 that VariantValidator accepted but whose protein
-  change could not be read on one side or the other. Of those 31, only 9 had no hgvs_p (splice and
-  intronic variants, where there is no protein consequence to compare). The remaining 22 are
-  frameshifts and indels.
-  That last group is the finding. parse_protein_change in src/utils.py matches substitutions only,
-  so p.(Gln241Argfs*4) returns None even though it and VariantValidator's p.(Gln241ArgfsTer4) are
-  the same variant written with a different stop code. The parser feeds rel_position and domain_of
-  as well as Grantham and the AlphaMissense lookup. Grantham and AlphaMissense being NaN for a
-  frameshift is correct, but the position is known and currently discarded, so those rows get
-  domain "none" and a NaN rel_position for no good reason. In Dataset A that is 1166 of 4808 rows,
-  24%, and frameshift is the second largest variant type after missense. src/utils.py is TV-5's
-  file so it has not been touched here; raised on the ma-6 PR.
+- MA-5 · 2026-12-28 · Conservation method. Per-residue conservation for FVIII and FIX is built by
+  src/build_conservation.py and written to data/reference/conservation_f8_f9.csv. Needs biopython.
+  Orthologs come from UniProt, queried by gene symbol and taxon ID for eleven vertebrates: human,
+  chimpanzee, mouse, rat, dog, cattle, pig, rabbit, chicken, frog, zebrafish. No accession is
+  hard-coded, so re-running picks up curation changes. Swiss-Prot is preferred; where a species has
+  no reviewed entry the script falls back to TrEMBL, skipping anything marked (Fragment) and
+  anything more than 20% off human length, which keeps out predicted partial sequences.
+  Each ortholog is aligned to the human sequence with a global pairwise alignment (BLOSUM62, gap
+  open -11, extend -1, end gaps free) rather than a full multiple alignment. We only ever need
+  scores indexed by human precursor position, which is what HGVS p. and the DOMAINS table use, and
+  this way the repo needs no external aligner. End gaps are free because termini are ragged across
+  species. Verified on synthetic sequences that substitutions land on the right human positions and
+  that an indel leaves positions unscored rather than shifting everything downstream.
+  Score is 1 - H/ln(20), H being the Shannon entropy of the residues in that column with gaps
+  excluded. 1 means every ortholog carries the human residue.
+    Known limitation, worth knowing before anyone reads the column: the number of sequences
+  aligning at a position sets the floor of the scale there, at 1 - ln(n)/ln(20). n is per
+  position, not per gene - a gap in one ortholog drops that column - so F8 runs 5-8 and F9 runs
+  5-11 and the floor moves row to row. In practice it is mild: 84% of F8 and 86% of F9 positions
+  are at full coverage and no position sits within 0.05 of its own floor. But it does mean two
+  conservation values are not strictly comparable when they rest on different numbers of
+  sequences, and F9 reaches a lower floor than F8 overall because more species have a
+  full-length F9 on file - F8 is 2351 residues with a long, poorly conserved B domain.
+  n_seqs is written per position so this can be checked, but it is a CSV-level diagnostic only:
+  features.py reads gene, position and conservation, so n_seqs does not reach the model and
+  nothing downstream can currently condition on it. If we want it to, it has to be added as a
+  feature in TV-9.
   - MA-8 · 2026-12-29 · Nair et al. 2014 extraction: 63 rows for 62 patients, and three corrections.
   The roadmap says 62 and the file has 63 because patient 104 carries two mutations
   (c.6951C>G and c.2087C>T) and gets a row each. Dropping one loses a novel variant and the
@@ -65,6 +86,7 @@ Each person writes only under their own heading. Add the date to each decision.
   belongs with p.Ser2082Thr; p.Ile2080Asn needs c.6239T>A; c.6296T>A is in codon 2099 entirely.
   Repairing by shifting would mean writing c.6239T>A, which appears nowhere in the paper, and
   deleting c.6296T>A, which is printed. Pending a decision to drop both rows or make that repair.
+  
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
@@ -87,6 +109,32 @@ Each person writes only under their own heading. Add the date to each decision.
 NI-4 · 2026-12-26 · used nested grouped cv to tune model settings and evaluate performance separately. grouping keeps the same variant from appearing in both training and test sets, helping avoid data leakage. dummy data was used only to test the tuning pipeline, not to report model performance.
 
 NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemophilia severity. null variants are predicted as severe while other variants are assigned the most common severity among non-null variants in the training data. splice variants are not treated as null variants since their effects can vary. if no non-null variants are available in the training data the baseline falls back to the overall majority severity.
+
+- NI-2 · 2026-12-28 · Atik 2020 (Turkey) is extracted from Table 1 only: 42 rows out of 270 patients.
+  The paper gives severity per variant only for the 36 novel variants (Table 1). The Appendix
+  lists all 106 variants and their family counts, but no severity, and the text gives severity
+  only as totals (221 severe, 49 moderate or mild). The extraction guide says severity is "as
+  written in the paper", so rows without a stated severity were not included.
+  Left out (228 patients): 106 Inv22 and 4 Inv1 (severity not stated per patient), 10 suspected
+  large deletions (not confirmed), 13 with no mutation found, 95 sequence-variant families that
+  appear only in the Appendix.
+
+-  Decision (reviewer, 2026-12-28): do not add the 110 inversion patients. Three reasons:
+  (1) cross-validation groups by hgvs_c and all 106 Inv22 patients share one value so 110 rows
+  would add 2 groups which is weight and not information
+  (2) West Asia already meets the RA-7
+  threshold at 42 rows with all three severity classes
+  (3) variant_rule predicts null -> severe,
+  so a West Asia set dominated by one inversion would score near-perfectly under leave-one-region-out
+  and say nothing about generalisation. This is also consistent with RA-5 which excluded the
+  Zahari 2018 inversions.
+  For the limitations section: Table 1 covers the novel variants only so our 42 rows are 71%
+  severe while the full cohort is 221/270 = 82% severe. West Asia is a leave-one-region-out test
+  region so this should be stated.
+  The 42 rows rest on Turkey being in West Asia in region_map.csv (see PE-3).
+
+- Notation fixes: c. prefix added to 2936G>A, p. dot added to pG469E, c.7013del protein change
+  taken from VariantValidator (p.L2338Rfs*57, the paper prints *42).
 
 ## Tvisha
 
