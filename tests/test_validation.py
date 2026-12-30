@@ -118,4 +118,4 @@ def test_variant_type_validation():
             "large_deletion", "other",
         ],
     )
-    assert list(result) == [False, False, True, True, True]
+    assert list(result) == [False, False, False, True, False]

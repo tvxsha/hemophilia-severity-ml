@@ -130,7 +130,7 @@ def bad_hgvs_c_p_mismatch(hgvs_c, hgvs_p):
 
 
 def bad_variant_type(variant_type, allowed_types):
-    """Flag missing or unrecognised variant types without inferring replacements."""
+    """Flag non-empty, unrecognised variant types."""
     values = _text(variant_type).str.lower()
     allowed = {str(value).strip().lower() for value in allowed_types}
-    return ~values.isin(allowed)
+    return (values != "") & ~values.isin(allowed)

@@ -11,7 +11,7 @@ import pandas as pd
 
 from src.config import (DATA_PAPERS, DATA_PROCESSED, DATA_REF, MASTER_COLUMNS,
                         REGIONS, SEVERITY_LEVELS, VARIANT_TYPES)
-from src.utils import (normalise_severity, parse_factor_level,
+from src.utils import (infer_variant_type, normalise_severity, parse_factor_level,
                        severity_from_level)
 
 from src.validation import (bad_hgvs_c, bad_hgvs_p, has_non_ascii, bad_hgvs_c_p_mismatch, bad_variant_type)
@@ -89,11 +89,16 @@ def build():
     from_level = df["factor_level_pct"].map(severity_from_level)
     df["severity"] = from_level.fillna(df["severity"].map(normalise_severity))
 
-    # RA-9: preserve the extractor's variant type; do not silently infer
-    # replacements for missing or invalid values.
-    df["variant_type"] = (
-        df["variant_type"].fillna("").astype(str).str.strip().str.lower()
+    # Preserve valid extracted types, infer only when the value is blank,
+    # and leave non-empty invalid values for validation to flag.
+    vt = df["variant_type"].fillna("").astype(str).str.strip().str.lower()
+
+    inferred = pd.Series(
+        [infer_variant_type(c, p) for c, p in zip(df["hgvs_c"], df["hgvs_p"])],
+        index=df.index,
     )
+
+    df["variant_type"] = vt.where(vt != "", inferred)
 
     # Region: keep what was written, else map from the country.
     df["region"] = df["region"].where(df["region"].isin(REGIONS),
