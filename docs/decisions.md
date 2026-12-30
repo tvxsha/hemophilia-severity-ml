@@ -127,6 +127,43 @@ Each person writes only under their own heading. Add the date to each decision.
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
 
+- PE-9 · 2026-12-30 · Elmahmoudi et al. 2012 (Tunisia, F8): 28 rows in Elmahmoudi2012.csv.
+  File name: the first author is Elmahmoudi, not Elhawary as in the roadmap, so the file and the
+  source column use Elmahmoudi2012.
+  Table format: not per-patient. Tables 1 (inversions) and 2 (everything else) give one row per
+  family, with a "Number of Patient" column and one mutation and one FVIII:C per family. Each
+  family became one row per patient, repeating the family's variant and level: 7 inversion
+  patients (families 8-12) plus 21 from Table 2 = 28. Severity comes out 19 severe / 5 moderate /
+  4 mild, which are the paper's own totals.
+  Left out: Table 2's Family 11 row (c.3637-3638insA, 2 patients). Family 11 is also the Table 1
+  inversion family (type I, 2 patients); counting both gives 30 patients, but the paper says 28
+  patients, 22 families and 19 severe. Dropping this row makes all of those, and "7 inversion
+  patients in five families", agree. This is an inference: the paper does not say which entry is
+  wrong. If the team wants them: 2 rows of c.3637dup (p.Ile1213Asnfs*28), <1%, Severe.
+  Numbering: protein positions are printed as mature(precursor), e.g. p.G520(539)R; the precursor
+  was used. For all 7 substitutions codon = ceil(c/3) equals the precursor position and the
+  residue matches the F8 precursor. The protein position printed for c.3637 (1210) is 3 below
+  what the cDNA gives (1213); the cDNA was followed.
+  Notation fixes: c.6873-6876delTC has four positions for two bases and was read as
+  c.6873_6874del. The Family 3 splice is printed only as "ag/GGC>ac/GGC" (intron 14, exon 15
+  skipped); recorded as c.5220-1G>C. VariantValidator accepted c.5220-1G>C against NM_000132.3 with no reference-base warning.
+  Family 6 is a 264 bp insertion printed c.4844ins264pb; kept as c.4844ins264, variant_type
+  other (as NI-7: large insertions are not deletions), not validated. Family 4 (exons 1-13
+  deleted) is large_deletion with hgvs_c blank. Family 8's atypical inversion pattern is recorded
+  as inv22. Family 22's silent variant (p.Asn803Asn) is kept as synonymous because the paper
+  reports it as causative. Family 21 (3 patients) is given as a range, 12-20.
+  Conflict: Family 7 has FVIII:C 12.5% but is labelled Moderate (the paper counts it among its
+  five moderate). Both are recorded as printed; clean_papers lets the level win, so it ends up
+  mild (pipeline result 19 severe / 4 moderate / 5 mild).
+  Indels: variant_type set to frameshift by hand; hgvs_c and hgvs_p taken from VariantValidator
+  where it normalised them All 15 variants validated against NM_000132.3 (only the "newer transcript NM_000132.4 exists"
+  warning, which the guide's transcript choice makes expected). 8 matched as written, including all 7
+  substitutions with the same protein change and the splice. 5 indels were rewritten to
+  VariantValidator's 3' form: c.90_91insA -> c.90dup (p.Leu31Thrfs*9; the paper prints X11),
+  c.2236_2237insT -> c.2236dup, c.3870_3871insA -> c.3870dup, c.4379_4380insA -> c.4379dup,
+  c.6873_6874del -> c.6876_6877del (p.Phe2294Serfs*90; the paper's p.2272(2291)TfsX is the same
+  change at the 5' end). hgvs_p for the 7 indels comes from VariantValidator.
+
 ## Niveditha
 
 - NI-7 · 2026-12-23 · Dataset A variant types come from the CDC's own curated Variant Type column, not inferred from HGVS.
