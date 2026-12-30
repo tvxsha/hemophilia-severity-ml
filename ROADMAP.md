@@ -42,7 +42,7 @@ Now
 - [x] **RA-4** · Add a `--smote` flag (SMOTE on training folds only) · `src/train.py` · 3h
 - [x] **RA-5** · Extract Zahari et al. 2018 (Malaysia, F8 + F9; 50 extracted, 47 inversion patients reported as counts only) · `data/raw/papers/Zahari2018.csv` · 6h
 - [x] **RA-8** · Write a TabPFN wrapper `make_tabpfn()` that returns a scikit-learn-compatible classifier, with a test that is skipped if `tabpfn` is not installed · `src/tabpfn_model.py` (new), `tests/test_tabpfn.py` (new) · 5h
-- [ ] **RA-9** · Extend validation: check that `hgvs_c` and `hgvs_p` describe the same change (codon = ceil(c_pos / 3), and the ref>alt base at that codon position can produce ref_aa → alt_aa), and that `variant_type` is in `config.VARIANT_TYPES` instead of being silently replaced · `src/validation.py`, `src/clean_papers.py`, `tests/test_validation.py` · 3h
+- [x] **RA-9** · Extend validation: check that `hgvs_c` and `hgvs_p` describe the same change (codon = ceil(c_pos / 3), and the ref>alt base at that codon position can produce ref_aa → alt_aa), and that `variant_type` is in `config.VARIANT_TYPES` instead of being silently replaced · `src/validation.py`, `src/clean_papers.py`, `tests/test_validation.py` · 3h
 
 Later
 - [ ] **RA-6** · Build `dataset_B.csv` from all paper CSVs, send problems back to extractors, upload to Drive · *(needs all paper CSVs)* · 5h
