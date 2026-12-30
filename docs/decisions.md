@@ -164,6 +164,25 @@ Each person writes only under their own heading. Add the date to each decision.
   c.6873_6874del -> c.6876_6877del (p.Phe2294Serfs*90; the paper's p.2272(2291)TfsX is the same
   change at the 5' end). hgvs_p for the 7 indels comes from VariantValidator.
 
+- PE-10 · 2026-12-30 · Mosaad et al. 2021 (Egypt, F8): 20 rows in Mosaad2021.csv (P1-P20).
+  The paper tested 60 patients from 43 families and found a causative variant in 20, all severe,
+  with no factor levels: P1-P6 Inv22 type 1, P7 Del22 type 1, P8-P9 Del22 type 2, P10 and P11
+  exon-14 frameshifts, P12-P20 nonsense c.2440C>T p.Arg814*.
+  P12-P20 are printed as one grouped row. The paper states the count (9) and the variant, so it
+  is expanded to one row per patient, the same rule as the family rows in PE-9.
+  Not extracted: 6 patients who carry only the natural variant c.3780C>G (p.Asp1260Glu), which is
+  not causative, and the patients with no variant found.
+  Del22 patterns are recorded as large_deletion with hgvs_c blank (an Int22h-mediated deletion has
+  no cDNA description); Inv22 as inversion. Numbering: the paper numbers residues from
+  NP_000123.1 with Met as 1, which is precursor, so no conversion was needed.
+  VariantValidator: both frameshifts (c.2734_2735del, c.3091_3094del) validated against
+  NM_000132.3 as written, with the same protein change; the only warnings were the newer-transcript
+  and pending-LRG notices. c.2440C>T was checked locally (codon 814, CGA>TGA).
+  For the limitations section: with PE-9 and PE-10, Africa has 66 records (severe 53, moderate 7,
+  mild 6). 46 of them are null variants (nonsense 19, inversion 14, frameshift 9,
+  large_deletion 4), which variant_rule predicts as severe, so it should score well on Africa.
+  Only 13 records are mild or moderate, and 9 of those come from one cohort (Elmahmoudi).
+
 ## Niveditha
 
 - NI-7 · 2026-12-23 · Dataset A variant types come from the CDC's own curated Variant Type column, not inferred from HGVS.
