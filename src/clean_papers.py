@@ -11,10 +11,10 @@ import pandas as pd
 
 from src.config import (DATA_PAPERS, DATA_PROCESSED, DATA_REF, MASTER_COLUMNS,
                         REGIONS, SEVERITY_LEVELS, VARIANT_TYPES)
-from src.utils import (infer_variant_type, normalise_severity, parse_factor_level,
+from src.utils import (normalise_severity, parse_factor_level,
                        severity_from_level)
 
-from src.validation import bad_hgvs_c, bad_hgvs_p, has_non_ascii
+from src.validation import (bad_hgvs_c, bad_hgvs_p, has_non_ascii, bad_hgvs_c_p_mismatch, bad_variant_type)
 
 
 def cross_paper_variant_overlap_mask(df):
@@ -89,11 +89,11 @@ def build():
     from_level = df["factor_level_pct"].map(severity_from_level)
     df["severity"] = from_level.fillna(df["severity"].map(normalise_severity))
 
-    # Variant type: keep what the extractor wrote, else infer it from HGVS.
-    vt = df["variant_type"].str.strip().str.lower()
-    inferred = pd.Series([infer_variant_type(c, p) for c, p in zip(df["hgvs_c"], df["hgvs_p"])],
-                         index=df.index)
-    df["variant_type"] = vt.where(vt.isin(VARIANT_TYPES), inferred)
+    # RA-9: preserve the extractor's variant type; do not silently infer
+    # replacements for missing or invalid values.
+    df["variant_type"] = (
+        df["variant_type"].fillna("").astype(str).str.strip().str.lower()
+    )
 
     # Region: keep what was written, else map from the country.
     df["region"] = df["region"].where(df["region"].isin(REGIONS),
@@ -112,6 +112,10 @@ def build():
             bad_hgvs_c(df["hgvs_c"], df["variant_type"]),
         "hgvs_p is missing the 'p.' prefix - see docs/extraction_guide.md":
             bad_hgvs_p(df["hgvs_p"]),
+        "hgvs_c and hgvs_p describe incompatible substitutions":
+            bad_hgvs_c_p_mismatch(df["hgvs_c"], df["hgvs_p"]),
+        "variant_type is missing or not in config.VARIANT_TYPES":
+            bad_variant_type(df["variant_type"], VARIANT_TYPES),
         "non-ASCII character in hgvs_c or hgvs_p (use '>' not the arrow)":
             has_non_ascii(df["hgvs_c"], df["hgvs_p"]),
     }

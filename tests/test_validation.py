@@ -87,3 +87,35 @@ def test_a_good_file_is_not_flagged():
     assert not bad_hgvs_c(c, vt).any()
     assert not bad_hgvs_p(p).any()
     assert not has_non_ascii(c, p).any()
+from src.validation import bad_hgvs_c_p_mismatch, bad_variant_type
+
+
+@pytest.mark.parametrize(
+    "hgvs_c,hgvs_p,flagged",
+    [
+        ("c.223C>T", "p.Arg75Ter", False),
+        ("c.224G>A", "p.Arg75His", False),
+        ("c.223C>T", "p.Gly75Ter", True),
+        ("c.223C>T", "p.Arg74Ter", True),
+        ("c.223C>T", "p.Arg75Trp", False),
+        ("c.223_224del", "p.Arg75fs", False),
+        ("c.223+1G>A", None, False),
+        ("c.223C>T", None, False),
+    ],
+)
+def test_hgvs_c_p_consistency(hgvs_c, hgvs_p, flagged):
+    result = bad_hgvs_c_p_mismatch(series(hgvs_c), series(hgvs_p))
+    assert bool(result.iloc[0]) is flagged
+
+
+def test_variant_type_validation():
+    values = series("missense", "NONSENSE", "", "unknown", None)
+    result = bad_variant_type(
+        values,
+        [
+            "missense", "nonsense", "frameshift", "splice",
+            "inframe_indel", "synonymous", "inversion",
+            "large_deletion", "other",
+        ],
+    )
+    assert list(result) == [False, False, True, True, True]

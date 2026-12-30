@@ -122,7 +122,7 @@ def test_build_reports_overlap_without_removing_patient_records(tmp_path, monkey
         {
             "record_id": "P1-001",
             "gene": "F8",
-            "hgvs_c": "c.100A>G",
+            "hgvs_c": "c.101A>G",
             "hgvs_p": "p.Lys34Arg",
             "variant_type": "missense",
             "factor_level_pct": "",
@@ -136,7 +136,7 @@ def test_build_reports_overlap_without_removing_patient_records(tmp_path, monkey
         {
             "record_id": "P2-001",
             "gene": "F8",
-            "hgvs_c": "c.100A>G",
+            "hgvs_c": "c.101A>G",
             "hgvs_p": "p.Lys34Arg",
             "variant_type": "missense",
             "factor_level_pct": "",
