@@ -154,8 +154,7 @@ NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemo
   Left out (228 patients): 106 Inv22 and 4 Inv1 (severity not stated per patient), 10 suspected
   large deletions (not confirmed), 13 with no mutation found, 95 sequence-variant families that
   appear only in the Appendix.
-
--  Decision (reviewer, 2026-12-28): do not add the 110 inversion patients. Three reasons:
+  - Decision (reviewer, 2026-12-28): do not add the 110 inversion patients. Three reasons:
   (1) cross-validation groups by hgvs_c and all 106 Inv22 patients share one value so 110 rows
   would add 2 groups which is weight and not information
   (2) West Asia already meets the RA-7
@@ -168,9 +167,15 @@ NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemo
   severe while the full cohort is 221/270 = 82% severe. West Asia is a leave-one-region-out test
   region so this should be stated.
   The 42 rows rest on Turkey being in West Asia in region_map.csv (see PE-3).
-
-- Notation fixes: c. prefix added to 2936G>A, p. dot added to pG469E, c.7013del protein change
+  - Notation fixes: c. prefix added to 2936G>A, p. dot added to pG469E, c.7013del protein change
   taken from VariantValidator (p.L2338Rfs*57, the paper prints *42).
+
+- NI-8 · 2026-12-30 · Extracted 11 Hemophilia B patient records from El-Kamah et al. 2021. The cohort includes 8 severe, 2 moderate and 1 mild patient. The reported c.880C>T variant is present across all eight severe patients from families 4, 5 and 6. These patients are related and therefore are not independent observations. Grouping by hgvs_c keeps the recurrent variant in one CV fold preventing variant-level leakage but the concentration of severe cases in a related group should be noted as a limitation when interpreting regional results.
+  - The c.1150C>T / p.Arg384* variant is reported in the paper but could not be used in the extraction so the CSV contains 11 records rather than the 12 rows reported in the paper. Carrier mother-7 was excluded because no severity was reported for her.
+
+- NI-9 · 2026-12-30 · Extracted 7 patient-level records from Abdi et al. 2014 (Algeria, Hemophilia A). Severity was assigned using the reported per-patient factor level with <1 parsed as 0.5 by parse_factor_level. Six of the seven extracted patients are severe. The five substitutions were checked against the genetic code and their codon changes verified. The inversion row with blank hgvs_p is retained under the existing inversion exemption. clean_papers reports 0 problems.
+- The paper's table continues beyond HA16 but only 7 records were extracted. The remaining patients were not included because it is unclear whether they had no mutation identified or whether individual results were not reported. This requires clarification and should not be interpreted as confirmed absence of mutations.
+- Africa currently has 18 records below the 30-record threshold for leave-one-region-out (LORO) evaluation. This region becomes eligible once the planned Tunisia and Mosaad extractions are added.
 
 ## Tvisha
 
