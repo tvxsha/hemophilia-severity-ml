@@ -8,6 +8,27 @@ Each person writes only under their own heading. Add the date to each decision.
 
 - RA-5 · 2026-12-28 · Zahari et al. 2018 extracted into Zahari2018.csv (50 patients: 37 F8, 13 F9) from Table 2 (F8) and Table 4 (F9). HA8, HA44 and HA50 share c.5998-1G>A and are three separate records (-048 to -050); cDNA kept as printed, hgvs_p blank, NOT validated (earlier VariantValidator check gave a reference mismatch). variant_type uses "splice" (the value in config.VARIANT_TYPES) because clean_papers silently overrides anything else; this keeps -026 (c.1443G>A, p.L481L, which the paper calls a splice-site mutation) as splice instead of the parser's "synonymous". Not extracted, listed in data/raw/paper_mappings/Zahari2018_unresolved.csv: 47 inversion patients (44 inv22, 3 inv1; counts only, no patient IDs), HA45 (two variants), HB7/HB14 (severity Moderate/Severe, TV-12), and 11 patients with Ins/Del notation needing HGVS conversion. Also excluded: 4 patients with no mutation found (HA4, HA15, HA60, HA64). Patient mapping lives in data/raw/paper_mappings/ because clean_papers reads every CSV in data/raw/papers/.
 
+- RA-6 - 2026-12-31 - Dataset B final validation.
+  - Final processed Dataset B contains 504 records and 11 columns.
+  - All 504 record IDs are unique. No duplicate record IDs or duplicate
+    complete rows were found.
+  - Remaining missing values:
+    - `hgvs_c`: 18
+    - `hgvs_p`: 99
+    - `factor_level_pct`: 147
+  - Missing values were retained where information was unavailable in the
+    source records or could not be established reliably.
+  - `dataset_B_problems.csv` contains only its header because automated
+    validation reported zero problems. This does not mean the dataset has
+    no missing values.
+  - Full test suite: 168 passed, 2 skipped.
+  - Final processed files were copied to `deliverables/RA-6/`.
+  - SHA256 hashes of the processed files and their RA-6 deliverable copies
+    matched.
+  - Independent source-paper spot-check remains pending. Source-level
+    verification must not be considered complete until the selected records
+    have been checked against their original publications.
+
 - RA-7 · Leave-one-region-out test regions and merges:
 
 ## Maria
@@ -329,3 +350,36 @@ NI-3 · 2026-12-27 · used variant type as a simple baseline for predicting hemo
      severe by design), so mild and moderate are under-sampled before we touch anything.
   3. Grouping by hgvs_c does nothing on Dataset A, because every row is already a unique variant.
      It only starts mattering on Dataset B, where several patients share a variant.
+- Dataset B missing-data audit · 2026-12-31
+  Reviewed missing values in the 504-record Dataset B against the raw source CSVs
+  and available source publications.
+
+  Factor-level values:
+  - ElKamah2021: records 004-011 updated to "<1" based on the reported severe
+    FIX activity threshold and corresponding mutation records. Records 001-003
+    remain blank because individual numerical values were not reported.
+  - Atik2020: 42 blanks retained; individual factor levels were not available
+    in the published mutation data.
+  - Li2023: 52 blanks retained; these correspond to severe inversion records
+    without individually reported numerical factor levels.
+  - Zahari2018: 50 blanks retained; individual numerical factor levels were
+    not provided for these records.
+  - Missing factor-level values were not inferred from severity categories.
+
+  HGVS values:
+  - Missing coding HGVS values were retained where the source reported
+    large/exon-level deletions without a conventional coding HGVS expression.
+  - Missing protein HGVS values were retained for inversions, large deletions,
+    noncoding variants and splice variants where the source did not report
+    a protein consequence.
+  - No predicted protein consequences were inserted as though they were
+    experimentally reported values.
+
+  Data provenance:
+  - The missing factor-level and HGVS values identified in the audit were
+    checked against the corresponding raw source CSVs.
+  - The ElKamah2021 raw file was updated, with a backup retained as
+    ElKamah2021.csv.bak.
+  - These source-unreported blanks are not automatically data-quality errors.
+    They should remain documented as missing rather than being filled by
+    unsupported inference.
