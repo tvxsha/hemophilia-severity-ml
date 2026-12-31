@@ -91,8 +91,8 @@ Now
 - [x] **PE-4** · EDA notebooks on dummy data: class counts per gene and region, variant-type mix · `notebooks/01_eda_A.ipynb`, `02_eda_B.ipynb` (new) · 5h
 - [x] **PE-5** · SHAP summary plot for Random Forest and XGBoost · `src/explain.py` (new) · 3h
 - [x] **PE-6** · Per-region macro-F1 chart with CIs + basic-vs-full chart · `src/plots.py` (new) · 3h
-- [ ] **PE-9** · Extract Elhawary et al. 2012 (Tunisia, F8, 28 patients) — check the table is per-patient before starting · `data/raw/papers/Elhawary2012.csv` · 4h
-- [ ] **PE-10** · Extract Mosaad et al. 2021 (Egypt, F8) — Table 1 groups P12–P20 on one row, so expect ~11 usable records and do not invent rows for the grouped ones · `data/raw/papers/Mosaad2021.csv` · 3h
+- [x] **PE-9** · Extract Elhawary et al. 2012 (Tunisia, F8, 28 patients) — check the table is per-patient before starting · `data/raw/papers/Elhawary2012.csv` · 4h
+- [x] **PE-10** · Extract Mosaad et al. 2021 (Egypt, F8) — Table 1 groups P12–P20 on one row, so expect ~11 usable records and do not invent rows for the grouped ones · `data/raw/papers/Mosaad2021.csv` · 3h
 
 Later
 - [ ] **PE-7** · Run the EDA notebooks on real data; one-line takeaway under each plot · *(needs RA-6)* · 3h
