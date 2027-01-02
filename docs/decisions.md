@@ -123,6 +123,22 @@ Each person writes only under their own heading. Add the date to each decision.
   number. Same policy as TV-12's discordant severity and the Zahari Moderate/Severe rows: 2 of
   488 is a cheap price for not carrying values we cannot trust.
 
+  - MA-10 · 2027-01-02 · Ordinal metrics in reporting.py, and why macro-F1 alone is the wrong
+  scoreboard for this problem.
+  Added three numbers per model, written to results/ordinal_<tag>.csv: ordinal_mae (average
+  steps wrong on the mild-moderate-severe scale), quadratic_kappa (weighted Cohen's kappa,
+  charging errors by the square of the gap), and severe_vs_rest_f1.
+  The reason is that macro-F1 treats the three classes as unordered, so calling a severe patient
+  mild scores exactly the same as calling them moderate. On a clinical scale those are not the
+  same mistake. MAE and quadratic kappa both charge more for being further wrong; the test
+  test_being_further_wrong_costs_more pins that difference.
+  Severity rank is looked up by class name, not by the encoder's integer. LabelEncoder numbers
+  the classes alphabetically, and for mild/moderate/severe that happens to be severity order too.
+  That is a coincidence, and a renamed class would silently invert the scale, so _ranks() maps
+  each name through config.SEVERITY_LEVELS and raises on anything not on the scale.
+  Per-class recall is now blank rather than numeric where a class has fewer than 5 pooled test
+  records
+
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
