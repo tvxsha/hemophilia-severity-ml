@@ -137,7 +137,16 @@ Each person writes only under their own heading. Add the date to each decision.
   That is a coincidence, and a renamed class would silently invert the scale, so _ranks() maps
   each name through config.SEVERITY_LEVELS and raises on anything not on the scale.
   Per-class recall is now blank rather than numeric where a class has fewer than 5 pooled test
-  records
+  records (MIN_CLASS_SUPPORT). A recall computed on three records printed to three decimals reads
+  as a measurement; it is noise. The run prints which classes were suppressed and their counts.
+  save_ordinal_report is called from save_class_reports rather than from train.py, so nothing
+  outside this task's file had to change.
+  One caveat on severe_vs_rest_f1, visible even on dummy data: the majority baseline scores 0.701
+  on it, the highest of any model, while scoring 0.000 on quadratic kappa. Severe is the majority
+  class, so always predicting severe wins that metric. It is there to show whether the clinically
+  urgent class is being caught, and must be read alongside kappa, never instead of it.
+  Numbers above come from random dummy rows and mean nothing in themselves. Needs rerunning on
+  real features when TV-9 lands.
 
 ## Peehu
 
