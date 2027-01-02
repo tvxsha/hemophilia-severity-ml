@@ -123,6 +123,48 @@ Each person writes only under their own heading. Add the date to each decision.
   number. Same policy as TV-12's discordant severity and the Zahari Moderate/Severe rows: 2 of
   488 is a cheap price for not carrying values we cannot trust.
 
+  - MA-9 · 2027-01-02 · Discordance and cutoff sensitivity, run on the paper CSVs rather than
+  dataset_B, and one measurement trap worth recording.
+  Run from notebooks/03_discordance.ipynb over all 11 paper CSVs: 552 rows, 377 with a factor
+  level. This does not wait on RA-6 because dataset_B is built from these same files; the counts
+  will move slightly once dedup and region mapping are applied, so the notebook should be rerun
+  against dataset_B when RA-6 lands.
+  Almost half the factor levels are not measurements. 178 of the 377 are censored: 163 written
+  "<1" and 15 written "<0.01". parse_factor_level stores "<x" as x/2, so every "<1" becomes
+  exactly 0.5. Nothing in the pipeline is wrong today - under the real 1% cutoff anything in
+  [0, 1) is severe whatever you impute - but the constant becomes load-bearing the moment the
+  cutoff moves.
+  That is the trap in the ±0.5% test. Run naively over all 377 rows, a -0.5% shift appears to
+  reclassify 51.5% of patients, because 0.5 < 0.5 is false and all 163 "<1" rows flip to moderate
+  in one block. That number measures the imputation constant, not the data. Run on the 199
+  genuinely measured values instead: -0.5% moves 31 rows (15.6%, 22 severe->moderate and
+  9 moderate->mild), +0.5% moves 3 (1.5%).
+  For the censored rows the honest answer at -0.5% is not a reclassification at all: 163 become
+  indeterminate. A paper reporting "<1%" does not say whether that patient is above or below 0.5%,
+  and calling them moderate would be inventing a measurement. At +0.5% all 178 stay certainly
+  severe.
+  So the labels are robust to raising the cutoff and fragile to lowering it. That asymmetry is
+  structural rather than a property of this sample: the severe class is packed against the lower
+  boundary, so it has far more to lose downward than upward.
+  Discordance by variant type: 10 of 134 null-type variants (inversion, nonsense, frameshift,
+  large deletion) are not severe, 7.5%. NI-3's baseline rule is therefore right about 124 of 134.
+  Four inversions in Li 2023: three inv22 at FVIII:C 10, 6.6 and 2.6, plus one inv1 at 8. Two
+  frameshifts in Elmahmoudi 2012 (c.2236dup at 12.5, c.3870dup at 1.6). Four Zahari 2018 rows
+  labelled moderate with no factor level at all (c.2696del, c.40del, c.1135C>T, c.161_162del).
+  Two corrections to how the task was written. The Li 2023 rows are not mislabelled: their
+  severity cell is blank, and clean_papers derives the class from the factor level, which gives
+  exactly the 2 mild and 1 moderate that the paper's own Table 1 reports for its 52 inv22
+  patients. And there are four inversion rows, not three - Li2023-086 is an intron 1 inversion and
+  belongs with them.
+  Li et al. discuss all four directly (their Table 4). They note the usual explanations are
+  residual activity from prior transfusion or an inaccurate assay, but record that FVIII:C was
+  measured before any exogenous FVIII and that retesting was not possible, and raise an undetected
+  rearrangement preserving the reading frame as an alternative.
+  What this means for the model: the severe class is partly defined by an assay floor that many of
+  these cohorts could not measure past, so any metric rewarding separation of severe from moderate
+  is scoring partly on where each laboratory's detection limit sat. That is an argument for the
+  ordinal metrics in MA-10 rather than macro-F1 alone.
+
 ## Peehu
 
 - PE-3 · 2026-12-27 · Region choices for borderline countries. Turkey/Turkiye stays in West Asia (the other option was Europe); Egypt stays in Africa and Russia in Europe. Armenia and Azerbaijan are West Asia. Mongolia is East Asia and Algeria is Africa, needed for the extra cohorts. Countries with no clear region (Cyprus, Georgia and the Central Asian countries, for example) are deliberately left unmapped: clean_papers will flag them and we decide when a cohort actually needs one. Regions are the nine in src/config.py; any merging of regions for leave-one-region-out is decided in RA-7.
